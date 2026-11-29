@@ -73,8 +73,9 @@
   const heroMedia = hero.querySelector('.hero__media');
   requestAnimationFrame(() => hero.classList.add('is-ready'));
   if (!phone() && heroMedia.dataset.poster) heroMedia.poster = heroMedia.dataset.poster;
+  let still = false; /* the Pause motion pill: no film plays while it is on */
   if (!saveData) { heroMedia.src = phone() ? heroMedia.dataset.srcSm : heroMedia.dataset.src; heroMedia.play().catch(() => {}); }
-  new IntersectionObserver(([e]) => { if (!saveData) e.isIntersecting ? heroMedia.play().catch(() => {}) : heroMedia.pause(); }).observe(hero);
+  new IntersectionObserver(([e]) => { if (!saveData) e.isIntersecting ? (!still && heroMedia.play().catch(() => {})) : heroMedia.pause(); }).observe(hero);
 
   /* Other videos: load a screen early, play only while seen. Card loops fade in over their still once playing. */
   const vids = [...document.querySelectorAll('main video[data-src]')].filter(v => v !== heroMedia);
@@ -84,10 +85,45 @@
       if (!v.poster && v.dataset.poster) v.poster = phone() && v.dataset.posterSm ? v.dataset.posterSm : v.dataset.poster;
       if (saveData) return;
       if (!v.src) v.src = phone() && v.dataset.srcSm ? v.dataset.srcSm : v.dataset.src;
+      if (still) return;
       v.play().then(() => card && card.classList.add('is-live')).catch(() => {});
     } else v.pause();
   }), { rootMargin: '60% 0px' });
   vids.forEach(v => vio.observe(v));
+
+  /* Pause motion (WCAG 2.2.2): stops the ticker and every looping film, resumes the ones on screen */
+  const motionBtn = document.querySelector('.motion');
+  if (motionBtn) motionBtn.addEventListener('click', () => {
+    still = !still;
+    document.documentElement.classList.toggle('is-still', still);
+    motionBtn.setAttribute('aria-pressed', still);
+    const all = [heroMedia, ...vids];
+    if (still) all.forEach(v => v.pause());
+    else all.forEach(v => { const r = v.getBoundingClientRect(); if (v.src && r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {}); });
+  });
+
+  /* Phones: each menu section folds into a tap row (first one open); desktop keeps everything open */
+  const fold = matchMedia('(max-width: 820px)');
+  const CHEV = '<svg class="msec__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const setFold = on => document.querySelectorAll('.mpanel').forEach(panel => panel.querySelectorAll('.msec').forEach((sec, i) => {
+    const h = sec.querySelector('.msec__head h3'), list = sec.querySelector('.mlist');
+    if (!h || !list) return;
+    if (on && !sec.classList.contains('is-fold')) {
+      sec.classList.add('is-fold');
+      const label = h.textContent, id = (h.id || 'sec' + i) + '-list';
+      list.id = id;
+      h.innerHTML = '<button type="button" class="msec__toggle" aria-controls="' + id + '"><span></span>' + CHEV + '</button>';
+      h.querySelector('span').textContent = label;
+      const t = h.firstChild, open = i === 0;
+      t.setAttribute('aria-expanded', open); list.hidden = !open;
+      t.addEventListener('click', () => { const x = t.getAttribute('aria-expanded') !== 'true'; t.setAttribute('aria-expanded', x); list.hidden = !x; window.ScrollTrigger && ScrollTrigger.refresh(); });
+    } else if (!on && sec.classList.contains('is-fold')) {
+      sec.classList.remove('is-fold');
+      h.textContent = h.querySelector('span').textContent; list.hidden = false;
+    }
+  }));
+  setFold(fold.matches);
+  fold.addEventListener('change', e => { setFold(e.matches); window.ScrollTrigger && ScrollTrigger.refresh(); });
 
   /* Entrances: each block rises in once as it comes on screen, a few at a time (fades only with Reduce Motion) */
   const SEL = '.hero__title,.hero__lede,.hero__cta,.head,.card,.poster__text,.msec__head,.mi,.barsec__pic,.barsec__text,.glass,.find__text,.find__logo,.menu__foot';

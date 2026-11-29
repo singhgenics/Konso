@@ -1,339 +1,307 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-19T16:29:00+00:00",
+  "generatedAt": "2026-11-29T11:01:43+00:00",
   "title": "Design System: Konso",
   "extensions": {
     "colorMeta": {
+      "rice-paper": {
+        "role": "neutral",
+        "displayName": "Rice Paper",
+        "canonical": "#F6EEDC",
+        "tonalRamp": [
+          "#31302C",
+          "#625F58",
+          "#948F84",
+          "#C5BEB0",
+          "#F6EEDC",
+          "#F8F2E5",
+          "#FAF6EE",
+          "#FDFBF6"
+        ]
+      },
+      "rice-paper-deep": {
+        "role": "neutral",
+        "displayName": "Deeper Rice Paper",
+        "canonical": "#EDE1C6",
+        "tonalRamp": [
+          "#2F2D28",
+          "#5F5A4F",
+          "#8E8777",
+          "#BEB49E",
+          "#EDE1C6",
+          "#F2E8D4",
+          "#F6F0E2",
+          "#FAF8F1"
+        ]
+      },
+      "card-paper": {
+        "role": "neutral",
+        "displayName": "Card Paper",
+        "canonical": "#FFFAEC",
+        "tonalRamp": [
+          "#33322F",
+          "#66645E",
+          "#99968E",
+          "#CCC8BD",
+          "#FFFAEC",
+          "#FFFBF1",
+          "#FFFCF6",
+          "#FFFEFA"
+        ]
+      },
+      "green-ink": {
+        "role": "primary",
+        "displayName": "Green Ink",
+        "canonical": "#10301C",
+        "tonalRamp": [
+          "#030A06",
+          "#06130B",
+          "#0A1D11",
+          "#0D2616",
+          "#10301C",
+          "#4C6455",
+          "#88988E",
+          "#C3CBC6"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#46513F",
+        "tonalRamp": [
+          "#0E100D",
+          "#1C2019",
+          "#2A3126",
+          "#384132",
+          "#46513F",
+          "#747C6F",
+          "#A2A89F",
+          "#D1D4CF"
+        ]
+      },
+      "chilli-red": {
+        "role": "primary",
+        "displayName": "Chilli Red",
+        "canonical": "#B3261A",
+        "tonalRamp": [
+          "#240805",
+          "#480F0A",
+          "#6B1710",
+          "#8F1E15",
+          "#B3261A",
+          "#C65C53",
+          "#D9928C",
+          "#ECC9C6"
+        ]
+      },
       "bottle-green": {
         "role": "neutral",
         "displayName": "Bottle Green",
-        "canonical": "oklch(18.9% 0.033 155.4)",
+        "canonical": "#06180D",
         "tonalRamp": [
-          "#041209",
+          "#010503",
+          "#020A05",
+          "#040E08",
+          "#05130A",
           "#06180D",
-          "#082412",
-          "#0B2A14",
-          "#103E20",
-          "#35443A",
-          "#91A497",
-          "#E5F2E9"
-        ],
-        "note": "Ramp uses the room's own greens (ground edge, bg, ground mid, Konso kit green, pool) before synthesized lights."
-      },
-      "ground-edge": {
-        "role": "neutral",
-        "displayName": "Ground Edge",
-        "canonical": "#041209",
-        "note": "Baked into assets/v2/img/ground.webp by src/v2/ground.py (EDGE); not a CSS value."
-      },
-      "ground-pool": {
-        "role": "neutral",
-        "displayName": "Ground Pool",
-        "canonical": "#103E20",
-        "note": "Baked into the ground raster (POOL); the brightest point text can land on. Contrast is checked against it."
-      },
-      "bar-scrim": {
-        "role": "neutral",
-        "displayName": "Bar Scrim",
-        "canonical": "rgba(5,28,10,.92)"
-      },
-      "steam-cream": {
-        "role": "neutral",
-        "displayName": "Steam Cream",
-        "canonical": "oklch(93.3% 0.031 86.5)",
-        "tonalRamp": [
-          "#0E0B04",
-          "#292318",
-          "#463F31",
-          "#655D4B",
-          "#857C69",
-          "#A59E8D",
-          "#CAC3B4",
-          "#F4EEE2"
-        ]
-      },
-      "quiet-cream": {
-        "role": "neutral",
-        "displayName": "Quiet Cream",
-        "canonical": "oklch(82.2% 0.040 89.1)",
-        "tonalRamp": [
-          "#0F0B02",
-          "#292314",
-          "#463F2C",
-          "#665D46",
-          "#867D64",
-          "#A79E87",
-          "#CBC4B0",
-          "#F4EEDE"
+          "#44524A",
+          "#828C86",
+          "#C1C5C2"
         ]
       },
       "gold-foil": {
-        "role": "primary",
+        "role": "secondary",
         "displayName": "Gold Foil",
-        "canonical": "oklch(73.6% 0.131 76.2)",
+        "canonical": "#D89D3C",
         "tonalRamp": [
-          "#1B0400",
-          "#3B1B00",
-          "#5E3500",
-          "#835100",
-          "#A77100",
-          "#C59549",
-          "#E7BC7F",
-          "#FFE9B7"
-        ],
-        "note": "Solid fallback under the foil raster assets/v2/img/foil.webp (kit ramp #AA7A28 to #F0BE62, src/v2/foiltex.py)."
+          "#2B1F0C",
+          "#563F18",
+          "#825E24",
+          "#AD7E30",
+          "#D89D3C",
+          "#E2B66D",
+          "#ECCE9E",
+          "#F5E6CE"
+        ]
       },
       "gold-highlight": {
-        "role": "primary",
+        "role": "secondary",
         "displayName": "Gold Highlight",
-        "canonical": "oklch(82.8% 0.124 80.9)",
+        "canonical": "#F0BE62",
         "tonalRamp": [
-          "#190500",
-          "#381D00",
-          "#5A3800",
-          "#7E5500",
-          "#A1740D",
-          "#BF974E",
-          "#E1BF82",
-          "#FFEABA"
+          "#302614",
+          "#604C27",
+          "#90723B",
+          "#C0984E",
+          "#F0BE62",
+          "#F4CE89",
+          "#F8DEB0",
+          "#FBEFD8"
+        ]
+      },
+      "gold-on-paper": {
+        "role": "secondary",
+        "displayName": "Gold on Paper",
+        "canonical": "#87591A",
+        "tonalRamp": [
+          "#1B1205",
+          "#36240A",
+          "#513510",
+          "#6C4715",
+          "#87591A",
+          "#A58253",
+          "#C3AC8C",
+          "#E1D6C6"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Split hero headline in gold foil."
-      },
-      "display-poster": {
-        "displayName": "Display Poster",
-        "purpose": "The single verb on a poster screen, in gold foil."
-      },
-      "display-place": {
-        "displayName": "Display Place",
-        "purpose": "The place name in Find us, in gold foil, linking to the map."
-      },
-      "headline-dish": {
-        "displayName": "Headline Dish",
-        "purpose": "Dish names in the line-up, in gold foil."
+        "purpose": "The hero headline, one word in chilli red."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section headings in steam cream."
+        "purpose": "Section headings in green ink."
+      },
+      "poster-word": {
+        "displayName": "Poster Word",
+        "purpose": "The single word over the wok film."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Drink names under the glasses."
+        "purpose": "Dish names on the signature cards."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "The few lines of copy."
+        "purpose": "Copy; 15.5px / 1.7."
       },
       "body-lead": {
         "displayName": "Body Lead",
-        "purpose": "Poster captions, find-us lead and the revolving-menu link."
+        "purpose": "The hero lede and lead lines; 17px."
+      },
+      "menu-description": {
+        "displayName": "Menu Description",
+        "purpose": "Menu item descriptions; 13.5px."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Uppercase tracked nav links and Sound control; top bar only.",
-        "textTransform": "uppercase"
-      },
-      "label-tab": {
-        "displayName": "Label Tab",
-        "purpose": "The Menu tab, uppercase, 0.14em.",
-        "textTransform": "uppercase"
+        "purpose": "Nav, buttons, tags, the Pause motion pill; 12px tracked uppercase, the floor for any text."
       }
     },
-    "materials": [
-      {
-        "name": "ground",
-        "value": "assets/v2/img/ground.webp (desktop), assets/v2/img/ground-sm.webp at max-aspect-ratio 4/5",
-        "purpose": "Fixed full-viewport layer behind all content: emerald pool over bottle green with the brand wallpaper grain. Source src/v2/ground.py."
-      },
-      {
-        "name": "foil",
-        "value": "assets/v2/img/foil.webp, background-clip:text over #D89D3C",
-        "purpose": "Gold foil lettering for names. Source src/v2/foiltex.py."
-      },
-      {
-        "name": "feather-radial",
-        "value": "radial-gradient(ellipse 46-50% 50-52% at 50% 52%,#000 58-62%,transparent 100%) as mask-image",
-        "purpose": "Feathers centred photographs and clips into the ground."
-      },
-      {
-        "name": "feather-vertical",
-        "value": "linear-gradient(#0000,#000 12%,#000 88%,#0000) as mask-image",
-        "purpose": "Feathers full-bleed poster clips top and bottom."
-      }
-    ],
     "shadows": [],
     "motion": [
       {
-        "name": "ease",
-        "value": "cubic-bezier(.16,1,.3,1)",
-        "purpose": "The one easing for every transition."
+        "name": "ease-out",
+        "value": "cubic-bezier(.23,1,.32,1)",
+        "purpose": "Every entrance, hover and fold: exponential ease-out."
       },
       {
-        "name": "rise",
-        "value": "translateY(28px)->0, opacity 0->1; .9s opacity, 1.1s transform; 80ms stagger",
-        "purpose": "Section entrances."
-      },
-      {
-        "name": "hero-arrive",
-        "value": "scale 1.08->1 over 2.4s, opacity over 1.4s; headline lines rise 60% with .15s stagger",
-        "purpose": "Hero on load."
-      },
-      {
-        "name": "poster-zoom",
-        "value": "scale 1.14->1.0 across the poster's scroll",
-        "purpose": "Slow push on poster clips."
-      },
-      {
-        "name": "dish-drop",
-        "value": "back-ease (c=1.35) fall from -0.7vh with -16deg tilt, scale .86->1; hand-over slides +0.35vh and fades",
-        "purpose": "The line-up signature."
-      },
-      {
-        "name": "nav-underline",
-        "value": "scaleX 0->1 from left, .45s",
-        "purpose": "Nav hover."
-      },
-      {
-        "name": "equaliser",
-        "value": "height 20%->100%, 1s ease-in-out alternate, staggered delays",
-        "purpose": "Sound toggle while playing."
-      },
-      {
-        "name": "smooth-scroll",
-        "value": "Lenis, lerp .12",
-        "purpose": "Wheel smoothing and anchor scrolls; off under reduced motion."
-      },
-      {
-        "name": "reduced-motion",
-        "value": "transition-duration .01ms, no animation, entrances at rest, clips not autoplayed, line-up unpinned (.no-runway)",
-        "purpose": "Required fallback for every effect."
+        "name": "ticker",
+        "value": "38s linear infinite",
+        "purpose": "The word band; stopped by the Pause motion pill and by Reduce Motion."
       }
     ],
     "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1080px"
+      },
       {
         "name": "phone",
         "value": "820px"
       },
       {
-        "name": "portrait-ground",
-        "value": "max-aspect-ratio: 4/5"
+        "name": "landscape-phone",
+        "value": "950px wide, 500px high"
       }
     ]
   },
   "components": [
     {
-      "name": "Menu Tab",
+      "name": "Button",
       "kind": "button",
-      "refersTo": "menu-tab",
-      "description": "The one gold solid on the page; links to the revolving menu.",
-      "html": "<a class=\"ds-tab\" href=\"#\">Menu</a>",
-      "css": ".ds-tab{display:inline-block;background:var(--accent,#D89D3C);color:var(--bg,#06180D);text-decoration:none;font:600 13px/1 Montserrat,'Helvetica Neue',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:13px 24px;border-radius:999px;transition:transform .35s cubic-bezier(.16,1,.3,1),background .3s}.ds-tab:hover{background:var(--accent-hi,#F0BE62);transform:translateY(-2px)}.ds-tab:active{transform:scale(.96)}.ds-tab:focus-visible{outline:2px solid #F0BE62;outline-offset:4px}"
+      "refersTo": "button",
+      "description": "Green-ink pill, the page's primary action; hover turns chilli red.",
+      "html": "<a class=\"ds-btn\" href=\"#\">What to order</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;background:#10301C;color:#F7F1E3;border:1.5px solid #10301C;border-radius:999px;font:600 12px/1 Montserrat,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background-color .2s ease,border-color .2s ease} .ds-btn:hover{background:#B3261A;border-color:#B3261A;color:#fff} .ds-btn:focus-visible{outline:2px solid #87591A;outline-offset:3px}"
     },
     {
-      "name": "Sound Toggle",
+      "name": "Outline Button",
       "kind": "button",
-      "refersTo": "sound-toggle",
-      "description": "Off until asked; equaliser bars animate while music plays.",
-      "html": "<button class=\"ds-sound\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-eq\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i></span>Sound</button>",
-      "css": ".ds-sound{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;color:#F2E8D2;font:600 12.5px/1 Montserrat,'Helvetica Neue',Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;transition:color .3s cubic-bezier(.16,1,.3,1)}.ds-sound:hover{color:#F0BE62}.ds-sound:focus-visible{outline:2px solid #F0BE62;outline-offset:2px}.ds-eq{display:flex;align-items:flex-end;gap:3px;height:18px}.ds-eq i{display:block;width:3px;background:currentColor;border-radius:2px}.ds-eq i:nth-child(1){height:40%}.ds-eq i:nth-child(2){height:85%}.ds-eq i:nth-child(3){height:60%}.ds-eq i:nth-child(4){height:100%}.ds-sound[aria-pressed=true] .ds-eq i{animation:ds-eq 1s ease-in-out infinite alternate}.ds-sound[aria-pressed=true] .ds-eq i:nth-child(2){animation-delay:-.4s}.ds-sound[aria-pressed=true] .ds-eq i:nth-child(3){animation-delay:-.7s}.ds-sound[aria-pressed=true] .ds-eq i:nth-child(4){animation-delay:-.2s}@keyframes ds-eq{from{height:20%}to{height:100%}}@media (prefers-reduced-motion:reduce){.ds-eq i{animation:none!important}}"
+      "refersTo": "button-line",
+      "description": "The quieter exit beside the primary; gold on the green rooms.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\">Find us</a>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;background:transparent;color:#10301C;border:1.5px solid #10301C;border-radius:999px;font:600 12px/1 Montserrat,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none} .ds-btn-line:hover{background:#10301C;color:#F7F1E3} .ds-btn-line:focus-visible{outline:2px solid #87591A;outline-offset:3px}"
     },
     {
-      "name": "Top Bar",
-      "kind": "nav",
-      "refersTo": "top-bar-solid",
-      "description": "Wordmark, three tracked links, Sound and Menu; scrim after the hero.",
-      "html": "<header class=\"ds-bar\"><span class=\"ds-mark\">Konso</span><nav class=\"ds-links\"><a href=\"#\">Food</a><a href=\"#\">Bar</a><a href=\"#\">Find us</a></nav><a class=\"ds-bar-tab\" href=\"#\">Menu</a></header>",
-      "css": ".ds-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px clamp(16px,3.2vw,48px);background:rgba(5,28,10,.92);color:#F2E8D2}.ds-mark{font:400 34px/1 Prata,Georgia,serif;color:#D89D3C}.ds-links{display:flex;gap:clamp(18px,2.4vw,40px);font:600 12.5px/1 Montserrat,'Helvetica Neue',Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}.ds-links a{color:inherit;text-decoration:none;padding:10px 0;position:relative;transition:color .3s cubic-bezier(.16,1,.3,1)}.ds-links a::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:1.5px;background:#D89D3C;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}.ds-links a:hover,.ds-links a:focus-visible{color:#F0BE62}.ds-links a:hover::after,.ds-links a:focus-visible::after{transform:scaleX(1)}.ds-bar-tab{justify-self:end;background:#D89D3C;color:#06180D;text-decoration:none;font:600 13px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:13px 24px;border-radius:999px}.ds-bar-tab:hover{background:#F0BE62}"
-    },
-    {
-      "name": "Foil Dish Name",
-      "kind": "custom",
-      "refersTo": "headline-dish",
-      "description": "A line-up dish name in raster gold foil; the dish cut-out crosses its lower edge.",
-      "html": "<div class=\"ds-ground\"><h3 class=\"ds-dish ds-foil\">Bao Down</h3></div>",
-      "css": ".ds-ground{background:radial-gradient(ellipse at 50% 45%,#103E20,#06180D 75%);padding:48px 24px;text-align:center}.ds-dish{margin:0;font:400 clamp(64px,11.5vw,200px)/.88 Prata,Georgia,serif;letter-spacing:-.03em;font-kerning:normal;font-feature-settings:'kern','liga'}.ds-foil{background:#D89D3C url('assets/v2/img/foil.webp') center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:.14em .04em .1em;margin:-.14em -.04em -.1em}"
-    },
-    {
-      "name": "Poster",
-      "kind": "custom",
-      "refersTo": "poster-caption",
-      "description": "One clip, one foil verb, one gold caption naming the dish or drink.",
-      "html": "<section class=\"ds-poster\"><h2 class=\"ds-pword ds-foil\">Toss</h2><p class=\"ds-pcap\">Konso Fever</p></section>",
-      "css": ".ds-poster{min-height:360px;display:grid;align-content:center;padding:0 clamp(16px,3.2vw,48px);background:radial-gradient(ellipse at 70% 50%,#103E20,#06180D 70%)}.ds-pword{margin:0;font:400 clamp(88px,15vw,240px)/.85 Prata,Georgia,serif;letter-spacing:-.03em}.ds-pcap{margin:28px 0 0;font:500 18px/1.65 Montserrat,'Helvetica Neue',Arial,sans-serif;color:#F0BE62}.ds-foil{background:#D89D3C url('assets/v2/img/foil.webp') center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:.14em .04em .1em;margin:-.14em -.04em -.1em}"
-    },
-    {
-      "name": "Glass",
+      "name": "Signature Card",
       "kind": "card",
-      "refersTo": "glass-caption",
-      "description": "A cut-out drink on the ground with its Prata name; no frame, lifts on hover.",
-      "html": "<figure class=\"ds-glass\"><svg viewBox=\"0 0 60 90\" width=\"90\" height=\"135\" aria-hidden=\"true\"><path d=\"M8 6h44l-6 46c-1 8-7 12-16 12s-15-4-16-12z\" fill=\"#C2394F\"/><rect x=\"28\" y=\"64\" width=\"4\" height=\"20\" fill=\"#E8E1D0\"/><rect x=\"16\" y=\"84\" width=\"28\" height=\"3\" rx=\"1.5\" fill=\"#E8E1D0\"/></svg><figcaption>Kokum Feni Sour</figcaption></figure>",
-      "css": ".ds-glass{margin:0;display:inline-grid;gap:14px;justify-items:center;color:#F2E8D2;padding:24px;background:#06180D}.ds-glass svg{transition:transform .8s cubic-bezier(.16,1,.3,1)}.ds-glass:hover svg{transform:translateY(-10px) scale(1.03)}.ds-glass figcaption{font:400 clamp(20px,1.7vw,26px)/1.2 Prata,Georgia,serif;max-width:14ch;text-align:center}"
+      "refersTo": "signature-card",
+      "description": "Card Paper, 22px radius, an arch photo, a Prata name and the price in chilli red.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-pic\"></div><h3>Bao Down</h3><p>Pork belly braised three hours in soy and star anise.</p><b>320</b></article>",
+      "css": ".ds-card{width:240px;padding:12px;background:#FFFAEC;border:1px solid rgba(16,48,28,.18);border-radius:22px;color:#10301C;font-family:Montserrat,Arial,sans-serif} .ds-card-pic{aspect-ratio:4/5;border-radius:999px 999px 14px 14px;background:#06180D} .ds-card h3{margin:14px 0 6px;font:400 21px/1.12 Prata,Georgia,serif} .ds-card p{margin:0 0 8px;font-size:13.5px;line-height:1.6;color:#46513F} .ds-card b{font-size:15px;color:#B3261A}"
     },
     {
-      "name": "Revolving Menu Link",
+      "name": "Ticker and Pause motion",
       "kind": "custom",
-      "refersTo": "menu-link",
-      "description": "The text exit under the place name.",
-      "html": "<p class=\"ds-menulink\"><a href=\"#\">Open the revolving menu</a></p>",
-      "css": ".ds-menulink{margin:0;font:600 18px/1.65 Montserrat,'Helvetica Neue',Arial,sans-serif}.ds-menulink a{color:#F0BE62;text-underline-offset:.22em;text-decoration-thickness:1px}.ds-menulink a:hover{text-decoration-thickness:2px}.ds-menulink a:focus-visible{outline:2px solid #F0BE62;outline-offset:4px;border-radius:2px}"
+      "refersTo": "ticker",
+      "description": "The chilli-red word band with the cream Pause motion pill that stops it and the films.",
+      "html": "<div class=\"ds-ticker\"><span>Dim sum</span><span>Bao</span><span>Wok fire</span><button class=\"ds-pause\"><i></i><i></i> Pause motion</button></div>",
+      "css": ".ds-ticker{position:relative;display:flex;align-items:center;gap:32px;padding:14px 16px;background:#B3261A;color:#FBEFD8;font:400 22px/1 Prata,Georgia,serif;min-width:420px} .ds-pause{margin-left:auto;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#FBEFD8;color:#B3261A;font:600 12px/1 Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase} .ds-pause i{display:block;width:3px;height:12px;background:currentColor} .ds-pause:focus-visible{outline:2px solid #fff;outline-offset:3px}"
+    },
+    {
+      "name": "Menu Item",
+      "kind": "custom",
+      "refersTo": "menu-note",
+      "description": "Round thumbnail, Prata name with a veg mark, price right-aligned in chilli red.",
+      "html": "<div class=\"ds-mi\"><span class=\"ds-thumb\"></span><div><div class=\"ds-top\"><h4>Crystal Clear</h4><b>220</b></div><p>Water chestnut, carrot and edamame in a glass-clear skin.</p></div></div>",
+      "css": ".ds-mi{display:grid;grid-template-columns:64px 1fr;gap:16px;width:420px;font-family:Montserrat,Arial,sans-serif;color:#10301C} .ds-thumb{width:64px;height:64px;border-radius:50%;background:#06180D;border:1px solid rgba(16,48,28,.2)} .ds-top{display:flex;justify-content:space-between;align-items:baseline} .ds-mi h4{margin:0;font:400 17px/1.3 Prata,Georgia,serif} .ds-mi b{font-size:15px;color:#B3261A;font-variant-numeric:tabular-nums} .ds-mi p{margin:4px 0 0;font-size:13.5px;line-height:1.6;color:#46513F}"
     }
   ],
   "narrative": {
-    "northStar": "The Dark Green Room",
-    "overview": "A deep bottle-green room where the food is the only light. Every screen holds one lit thing (a dish, a drink, a wok in flame) and its name in gold foil, set the way a poster sets a title. The page is short and nearly wordless: the food, the clips and the names do the talking, and the visitor leaves through one door, the gold Menu tab to the revolving menu.\n\nThe room is a fixed raster ground, not a flat fill: an emerald light pool over near-black bottle green, carrying the brand wallpaper's paper grain (assets/v2/img/ground.webp, made in code by src/v2/ground.py; a portrait cut, ground-sm.webp, takes over below a 4:5 aspect ratio). Content scrolls over it while the light stays put, like light in a room. Photographs and Veo clips are either cut-outs or feathered into this ground with alpha masks, so nothing sits in a box.\n\nThe world refuses the category default of a photo hero with \"Book a table\", menu cards and prices. There are no cards, no panels, no shadows and no price figures anywhere.",
+    "northStar": "The Rice-Paper Menu Room",
+    "overview": "A warm paper menu with green ink, a chilli-red seal and a few dark bottle-green rooms where the food is lit. Food and drink sit in arch windows or as cut-outs. A neighbourhood pub, not fine dining: warm before posh, honest about what does not exist yet.",
     "keyCharacteristics": [
-      "One fixed emerald-pool ground with paper grain; no section changes the background.",
-      "Prata display set in raster gold foil for names; cream Prata for section headings.",
-      "Food and drink in saturated colour, cut out or mask-feathered, never boxed or framed.",
-      "One gold solid on the page: the Menu tab.",
-      "Motion is scroll-driven, transform and opacity only, and fully reducible."
+      "Rice paper in two shades, bottle green for the header, wok film, bar and footer",
+      "One hot accent: chilli red on the seal, ticker, prices and one word",
+      "Arch windows for food, gold hairline ornaments under headings",
+      "Prata for names, Montserrat for explaining, 12px tracked labels for controls"
     ],
     "rules": [
       {
-        "name": "The One Gold Solid Rule",
-        "body": "Gold as a filled shape appears once per screen: the Menu tab. Everywhere else gold is lettering (foil or highlight text) or a 1.5px hover underline.",
+        "name": "The Hot Word Rule",
+        "body": "Chilli red is the only warm accent on paper: the seal, the ticker, the prices and one word in the headline.",
         "section": "colors"
       },
       {
-        "name": "The Room Never Changes Rule",
-        "body": "There is one ground for the whole page. Sections do not get their own background colours, cream panels or bands; a cream \"find us\" panel was tried and removed for this reason.",
+        "name": "The Gold Stays In The Dark Rule",
+        "body": "On paper use Gold on Paper or green ink; Gold Foil and Gold Highlight are for text and outlines on green only.",
         "section": "colors"
-      },
-      {
-        "name": "The Foil Is For Names Rule",
-        "body": "Gold foil lettering (the raster texture clipped to text, with padding so caps and descenders stay inside the gold) is reserved for names: the hero lines, poster verbs, dish names and the place. Section headings and captions stay steam cream. Foil is a raster from the kit ramp, never a CSS gradient.",
-        "section": "typography"
       },
       {
         "name": "The Label Row Rule",
-        "body": "Uppercase tracked Montserrat lives only in the top bar (nav, Sound, Menu tab) and the footer lockup artwork. Body copy, captions and links elsewhere are sentence case.",
+        "body": "Uppercase tracked Montserrat is for controls and tags only.",
         "section": "typography"
       },
       {
-        "name": "The Feather, Don't Frame Rule",
-        "body": "A photograph never shows a rectangular edge on the ground: it is a cut-out with transparency, or it is masked to fade into the green.",
-        "section": "elevation"
+        "name": "The Twelve Pixel Floor",
+        "body": "No text under 12px.",
+        "section": "typography"
       }
     ],
     "dos": [
-      "Do keep every screen on the one fixed ground (ground.webp, ground-sm.webp on portrait screens) and let sections be transparent over it.",
-      "Do set names in Prata gold foil using the foil raster clipped to text, with the .14em / .1em paint-box padding so ascenders and descenders stay gold.",
-      "Do cut out dishes and drinks or feather them into the ground with an alpha mask; give drifting ingredients a near and a far size (far at 55-60% opacity).",
-      "Do animate with transform and opacity only, measure layout outside the scroll loop, load and play clips only near the viewport, and give every effect a reduced-motion state.",
-      "Do keep text at or above the measured contrast: steam cream, quiet cream and gold highlight all clear 7:1 on the brightest pool (#103E20).",
-      "Do keep tap targets at 44px or more (the Sound control is 44 × 44 minimum)."
+      "Do keep chilli red to the seal, ticker, prices and one hot word.",
+      "Do set food and drink in arch windows or as cut-outs.",
+      "Do keep every control at 44px or more and every label at 12px or more.",
+      "Do give every looping or scrolling element a pause control and a Reduce Motion state.",
+      "Do keep copy honest: no phone, email, booking, review or opening date until they exist."
     ],
     "donts": [
-      "Don't add a second gold solid (buttons, badges, bands): the Menu tab is the only one.",
-      "Don't give a section its own background colour or a cream panel; the room never changes.",
-      "Don't put a photograph in a rectangle, card or frame, and don't add box-shadows.",
-      "Don't fake foil with a CSS gradient or set foil on body copy or section headings.",
-      "Don't use uppercase tracked labels outside the top bar.",
-      "Don't show prices, booking prompts or menu cards; the page links out to the revolving menu instead."
+      "Don't use gold foil lettering or Gold Highlight on paper.",
+      "Don't add drop shadows, gradient text or a second hot accent.",
+      "Don't repeat \"Opening soon\" in more places than the seal and the Visit line.",
+      "Don't put a menu in a modal, or an uppercase tracked label above a heading."
     ]
   }
 }

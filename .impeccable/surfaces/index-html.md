@@ -1,22 +1,22 @@
 ---
-version: 1
+version: 2
 slug: "index-html"
 primary_target: "index.html"
-related_targets: []
+related_targets: ["menu.html"]
 ---
 
 # Surface: Konso home (index.html)
 
-Scope: the single public page of the pre-launch site, rebuilt from scratch 2026-11-19. Mode: Persuade.
+Scope: the single public page of the pre-launch site. Rebuilt 2026-11-19 as a dark green poster page, restyled 2026-11-22 and reworked 2026-11-24 into the rice-paper-and-green-ink page described in DESIGN.md. Mode: Persuade.
 Audience: South Goa holidaymakers and locals on phones; friends following the build.
-Action: open the revolving menu (singhgenics.github.io/Garden/menu/table/) and know where. No bookings, no contacts, no prices, no in-page menu, no Calcutta story, no restaurant renders (the room is not built yet).
-Owner brief: short and sweet, not text heavy; the food does the talking (experience, food, vibe, music); 5 foods and 4 drinks only; brand green ground, gold foil, Prata + Montserrat; smooth and lag free. Inspiration: Konso/Archive (green dish posters, flying-food clips, dark green restaurant pages).
+Action: want to come on opening week and remember the name. The page has no booking, ordering, phone or email yet (none exist), so its exits are the menu, the revolving table menu and a Maps link to Cavelossim. Never present the Maps link as the venue's pin.
+Owner brief (still true): the food does the talking; Pan Asian kitchen and bar; opening soon; no invented contacts, dates, reviews or addresses; short copy.
+Owner choices since the first brief: a full priced menu on the home page (22 Nov), cream bands and cards (iFoods and SpiceRoute references, logo green on cream), and a chilli-red seal and ticker (24 Nov).
 
 ## Direction contract
 
-THESIS: A deep bottle-green room where the food is the only light: each screen is one lit dish or drink, poster-style, its name in gold foil, the dish crossing the name. Refuses the category default of a photo hero, "Book a table", menu cards and prices.
-OWN-WORLD: bottle-green ground with an emerald light pool and the brand wallpaper's paper grain (#04120A edge to #103E20 pool); gold foil lettering (raster foil from the kit's gold ramp) in Prata; Montserrat body; uppercase tracked Montserrat labels (the kit's lockup style) on nav only; one gold solid (the Menu tab); food and drinks in saturated colour as cut-outs or feathered photographs; Veo flying-food loops.
-STORY: The visitor sees dim sum, wok fire, bao, wings and four glasses, understands it is a Pan Asian kitchen and bar opening soon in Cavelossim, can turn on a lounge track, and taps through to the revolving menu.
-FIRST VIEWPORT: wordmark top-left, Food/Bar/Find us centre, Sound and the gold Menu tab top-right; the dumpling-on-chopsticks clip centred, chilli crisp falling into a celadon bowl; "Pan Asian kitchen" above and "and bar" below in gold foil; location line left, hours right; a few ingredients drifting at the edges.
-FORM: Dark room (tasteskill direction, seed 1352695906), code-led. Brief-pinned world: the owner pinned palette, background, inspiration and later the dish motion (poster drop, chosen over a runway walk she rejected), so no concept roll was run. Signature: the poster drop (dish falls in, settles, ingredients burst behind its gold name; Steamer and Bao hand over to their live clip). seed: none (unavailable)
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+THESIS: A warm paper menu in green ink, with bottle-green rooms where the food is lit. Refuses the category default of a full-bleed photo hero with "Book a table", and it refuses to fake a way to book.
+FIRST VIEWPORT: info strip, header, headline on the left ("Dim sum, wok fire and craft cocktails", one hot word in chilli red), the dumpling film in an arch on the right with the red "Opening soon" seal overlapping it, two buttons.
+PHONE: header in two rows (mark and Sound, then Signatures / Menu / Bar / Visit); image first, then headline; menu sections fold into tap rows with the first open.
+MOTION: scroll parallax and one pinned wok moment on desktop, all transform and opacity; a ticker; looping films. All of it respects Reduce Motion, and the Pause motion pill stops the ticker and every film.
+FINISH: every shipping raster carries its provenance in its .json sidecar; run `python3 src/menu-sync.py` after menu changes; critique and audit 2026-11-29 findings are fixed.
