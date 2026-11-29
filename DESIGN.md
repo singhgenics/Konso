@@ -130,7 +130,7 @@ The rework of 24 Nov 2026 replaced the earlier all-green "dark room" (gold foil 
 **Key Characteristics:**
 - Rice paper (#F6EEDC) and a deeper paper band (#EDE1C6); bottle green for the header, wok film, bar and footer.
 - One hot accent: chilli red, on the seal, the ticker, the prices, the one hot word in the headline.
-- Arches: food sits in arch-topped windows (the hero, the four signature cards), echoing the logo's curve.
+- Arches: food sits in arch-topped windows (the four signature cards), echoing the logo's curve. The hero is the exception: a full-bleed film.
 - Fine gold hairline ornaments (a diamond between two rules) under every section heading.
 - Prata for names and headings, Montserrat for everything that explains, tracked uppercase Montserrat for labels only.
 
@@ -155,7 +155,7 @@ Two moods, one palette: paper with green ink, and bottle green with cream and go
 - **Logo Cream** (#F7F1E3) and **Logo Green** (#061C0E): the logo's own paper and ink, used for the lockups and button text.
 
 ### Named Rules
-**The Hot Word Rule.** Chilli red is the only warm accent on paper. It lives on the seal, the ticker, the prices and one word in the headline. Do not spread it onto headings or large panels.
+**The Hot Word Rule.** Chilli red is the only warm accent on paper. It lives on the seal, the ticker and the prices. Do not spread it onto headings or large panels. On the dark hero the one hot word is gold highlight instead.
 **The Gold Stays In The Dark Rule.** On paper use Gold on Paper (#87591A) or green ink; Gold Foil and Gold Highlight are for text and outlines on green only, where they clear 7:1.
 
 ## Typography
@@ -166,7 +166,7 @@ Two moods, one palette: paper with green ink, and bottle green with cream and go
 **Character:** Prata is the brand kit's high-contrast serif, set with kerning and `text-wrap: balance` and slightly tight tracking. Montserrat is the kit's lockup face: quiet in body, tracked and uppercased for labels.
 
 ### Hierarchy
-- **Display** (400, clamp(38px, 4.6vw, 72px), 1.04): the hero headline; one word ("wok fire") in chilli red.
+- **Display** (400, clamp(38px, 4.4vw, 68px), 1.04): the hero headline in steam cream over the film; "wok fire" in gold highlight (chilli red fails on the dark film).
 - **Poster Word** (400, clamp(56px, 6.6vw, 96px), 0.95): the single word over the wok film ("Toss"), in gold on the dark room.
 - **Headline** (400, clamp(30px, 3vw, 44px), 1.12): section headings ("Order these first", "The menu", "Kokum, feni and soju", "Cavelossim, South Goa").
 - **Title** (400, 21px): dish names on the cards; menu item names are 17px Prata.
@@ -182,7 +182,7 @@ Two moods, one palette: paper with green ink, and bottle green with cream and go
 One column of full-width bands, each with its own mood: info strip, sticky header, hero, red ticker, signatures on paper-deep, the wok film, the menu on paper, the bar in green, visit on paper-deep, footer. Content is centred to a 1240px max with a fluid gutter of clamp(16px, 4vw, 56px).
 
 - **Header:** a three-column grid on desktop (mark, centred links, Sound and the See the menu button). Sticky.
-- **Hero:** words left (headline, lede, two buttons), the dumpling film right in an arch window, the red seal overlapping its lower left corner.
+- **Hero:** the dumpling film fills the whole screen under the header (100svh minus the header, 16:9 source, `object-fit: cover`). The words sit on the left over a green scrim: a three-line headline, the lede and two buttons, with the red seal bottom right. On phones the film still fills the screen, the words drop to the bottom on a scrim, and the seal moves top left; on short phones (under 700px high) the lede is hidden. Landscape phones keep the words in the left 44%.
 - **Signatures:** four cards in a row (two on tablet; a horizontal snap-scroller on phones).
 - **Menu:** Food and Drinks tabs; each section is a two-column list with round thumbnails and prices. On phones each section folds into a tap row and the first stays open, so Bar and Visit are never thousands of pixels away.
 - **Bar:** the pour film beside the copy, then four cut-out glasses on one line.
@@ -192,11 +192,11 @@ Spacing is generous between bands (clamp(64px, 10vh, 112px)) and tight within a 
 
 ## Elevation & Depth
 
-Flat. There are no drop shadows. Depth comes from band colour (paper, deep paper, green), a 1px hairline border on cards and note boxes, and the overlap of the seal on the hero arch. Photos are inside arch windows or cut out; they never float on a shadow.
+Flat. There are no drop shadows. Depth comes from band colour (paper, deep paper, green), a 1px hairline border on cards and note boxes, and the scrim that darkens the hero film behind the words. Photos are inside arch windows or cut out; they never float on a shadow.
 
 ## Shapes
 
-Round things are the brand: the pill (999px) for every button and the Pause motion control, the arch (a 999px radius on the top corners only) for the hero and the card photos, the circle for the seal and the menu thumbnails. Cards use a 22px radius with a 14px foot on the arch window; the menu note uses 10px; the bar's pour film sits in a 16px frame. Diet marks are small squares in veg green (#4CAF5A), non-veg brick (#C0562E) or gold-on-paper for "either". Ornaments are two hairlines and two small diamonds in gold.
+Round things are the brand: the pill (999px) for every button and the Pause motion control, the arch (a 999px radius on the top corners only) for the signature card photos, the circle for the seal and the menu thumbnails. Cards use a 22px radius with a 14px foot on the arch window; the menu note uses 10px; the bar's pour film sits in a 16px frame. Diet marks are small squares in veg green (#4CAF5A), non-veg brick (#C0562E) or gold-on-paper for "either". Ornaments are two hairlines and two small diamonds in gold.
 
 ## Components
 
@@ -218,7 +218,7 @@ Top bar in bottle green: the gold wordmark left, four tracked labels centred (Si
 Tabs for Food and Drinks with a chilli underline on the selected one. Each item: a round thumbnail, a Prata name with veg / non-veg / either squares and chilli flames, the price right-aligned in chilli red, a 13.5px description. Prices carry no currency symbol, by the picture-menu rule. The Steamer for Two note sits in a card-paper box above the list.
 
 ### Seal
-The red "Opening soon" seal, rotated -9°, overlapping the hero arch. It is the only place the status is stated big; the Visit section repeats it once in a sentence.
+The red "Opening soon" seal, rotated -9°, bottom right over the hero film (top left on phones). It is the only place the status is stated big; the Visit section repeats it once in a sentence.
 
 ## Do's and Don'ts
 

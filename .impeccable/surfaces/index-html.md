@@ -16,7 +16,7 @@ Owner choices since the first brief: a full priced menu on the home page (22 Nov
 ## Direction contract
 
 THESIS: A warm paper menu in green ink, with bottle-green rooms where the food is lit. Refuses the category default of a full-bleed photo hero with "Book a table", and it refuses to fake a way to book.
-FIRST VIEWPORT: info strip, header, headline on the left ("Dim sum, wok fire and craft cocktails", one hot word in chilli red), the dumpling film in an arch on the right with the red "Opening soon" seal overlapping it, two buttons.
-PHONE: header in two rows (mark and Sound, then Signatures / Menu / Bar / Visit); image first, then headline; menu sections fold into tap rows with the first open.
+FIRST VIEWPORT: info strip, header, then the dumpling film filling the rest of the screen edge to edge. Headline on the left over a green scrim ("Dim sum, wok fire and craft cocktails", "wok fire" in gold), lede, two buttons, the red "Opening soon" seal bottom right.
+PHONE: header in two rows (mark and Sound, then Signatures / Menu / Bar / Visit); the film fills the screen with the words at the bottom on a scrim and the seal top left (lede hidden under 700px high); menu sections fold into tap rows with the first open.
 MOTION: scroll parallax and one pinned wok moment on desktop, all transform and opacity; a ticker; looping films. All of it respects Reduce Motion, and the Pause motion pill stops the ticker and every film.
 FINISH: every shipping raster carries its provenance in its .json sidecar; run `python3 src/menu-sync.py` after menu changes; critique and audit 2026-11-29 findings are fixed.

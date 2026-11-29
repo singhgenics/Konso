@@ -72,9 +72,9 @@
   const hero = document.querySelector('.hero');
   const heroMedia = hero.querySelector('.hero__media');
   requestAnimationFrame(() => hero.classList.add('is-ready'));
-  if (!phone() && heroMedia.dataset.poster) heroMedia.poster = heroMedia.dataset.poster;
+  if (heroMedia.dataset.poster) heroMedia.poster = heroMedia.dataset.poster; /* full screen on every device: the full-size poster and film */
   let still = false; /* the Pause motion pill: no film plays while it is on */
-  if (!saveData) { heroMedia.src = phone() ? heroMedia.dataset.srcSm : heroMedia.dataset.src; heroMedia.play().catch(() => {}); }
+  if (!saveData) { heroMedia.src = heroMedia.dataset.src; heroMedia.play().catch(() => {}); }
   new IntersectionObserver(([e]) => { if (!saveData) e.isIntersecting ? (!still && heroMedia.play().catch(() => {})) : heroMedia.pause(); }).observe(hero);
 
   /* Other videos: load a screen early, play only while seen. Card loops fade in over their still once playing. */
@@ -130,10 +130,14 @@
   const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   const items = [...document.querySelectorAll(SEL)];
   items.forEach(el => { el.setAttribute('data-rise', ''); el.style.setProperty('--i', [...el.parentNode.children].indexOf(el) % 4); rio.observe(el); });
+  /* the hero fills the first screen, so its words and buttons rise at once (the scroll observer would wait for them to clear the bottom margin) */
+  const heroItems = items.filter(el => hero.contains(el));
+  const showHero = () => requestAnimationFrame(() => heroItems.forEach(el => { el.classList.add('in'); rio.unobserve(el); }));
+  showHero();
   function replay() {
     hero.classList.remove('is-ready'); void hero.offsetWidth; hero.classList.add('is-ready');
     items.forEach(el => { el.classList.remove('in'); rio.unobserve(el); });
-    requestAnimationFrame(() => requestAnimationFrame(() => items.forEach(el => rio.observe(el))));
+    requestAnimationFrame(() => requestAnimationFrame(() => { items.forEach(el => rio.observe(el)); showHero(); }));
   }
 
   /* Scroll-linked depth (GSAP ScrollTrigger). Transform only; nothing here runs with Reduce Motion. */
@@ -144,7 +148,7 @@
       const { wide, calm } = ctx.conditions;
       if (calm) return;
       // 1. Hero: the dumpling drifts up slower than the words; the words lift and fade as the hero leaves
-      gsap.to('.hero__pic', { yPercent: -10, scale: 1.06, ease: 'none',
+      gsap.to('.hero__pic', { scale: 1.08, ease: 'none',
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to('.hero__text', { yPercent: -30, opacity: 0, ease: 'none',
         scrollTrigger: { trigger: '.hero', start: 'top top', end: '75% top', scrub: true } });
