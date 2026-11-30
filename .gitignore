@@ -17,3 +17,7 @@ src/v2/music/
 src/v2/media.jsonl
 src/v2/ref-*.jpg
 src/v2/*.log
+src/v3/raw/
+src/v3/vraw/
+src/v3/frames/
+All Posts*.mp4

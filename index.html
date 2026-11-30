@@ -24,8 +24,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/v2/brand/konso-monogram-K-gold.svg?v=4" type="image/svg+xml">
 <link rel="preload" href="assets/v2/fonts/Prata-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/v2/img/hero.webp" as="image">
+<link rel="preload" href="assets/v3/video/opener.webp" as="image">
 <link rel="stylesheet" href="assets/v2/konso.css?v=19">
+<link rel="stylesheet" href="assets/v3/film.css?v=1">
 </head>
 <body>
 <a class="skip" href="#menu">Skip to the menu</a>
@@ -37,72 +38,121 @@
 <header class="bar" id="top">
   <a class="bar__mark" href="#top" aria-label="Konso, back to the top"><img src="assets/v2/brand/konso-wordmark-gold-tight.svg?v=4" alt="Konso" width="762" height="272"></a>
   <nav class="bar__links" aria-label="Sections">
-    <a href="#signatures">Signatures</a><a href="#menu">Menu</a><a href="#bar">Bar</a><a href="#find">Visit</a>
+    <a href="#prawn">Dishes</a><a href="#menu">Menu</a><a href="#kokum">Bar</a><a href="#find">Visit</a>
   </nav>
   <div class="bar__end"><button class="sound" type="button" aria-pressed="false" aria-label="Play music"><span class="sound__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound__label">Sound</span></button><a class="btn btn--line bar__menu" href="#menu">See the menu</a></div>
 </header>
 
 <main>
-  <!-- Hero: words on the left, the dumpling on the right -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__text">
-      <h1 class="hero__title" id="hero-title">Dim sum, <span class="foil">wok fire</span> and craft cocktails</h1>
-      <p class="hero__lede">Dim sum and bao from the steamer, Indo-Chinese off a roaring wok.</p>
-      <div class="hero__cta"><a class="btn" href="#signatures">What to order</a><a class="btn btn--line" href="#find">Find us</a></div>
+  <!-- Opening: the prawn dumpling on green, a seamless loop -->
+  <section class="opener" aria-labelledby="hero-title">
+    <video muted loop playsinline preload="auto" poster="assets/v3/video/opener.webp" data-src="assets/v3/video/opener.mp4" data-src-sm="assets/v3/video/opener-sm.mp4" aria-hidden="true"></video>
+    <div class="opener__text">
+      <p class="eyebrow">Opening soon · Cavelossim, South Goa</p>
+      <h1 id="hero-title">Dim sum, <span class="foil">wok fire</span> &amp; craft cocktails</h1>
+      <p>Hand-folded dim sum and bao, Indo-Chinese off a roaring wok, kokum and feni at the bar. Scroll down and watch every dish come apart.</p>
+      <div class="cta"><a class="btn" href="#prawn">See the dishes</a><a class="btn btn--line" href="#menu">The menu</a></div>
     </div>
-    <div class="hero__pic">
-      <video class="hero__media" muted loop playsinline preload="auto" poster="assets/v2/img/hero.webp" data-poster="assets/v2/img/hero.webp" data-src="assets/v2/video/hero.mp4" data-src-sm="assets/v2/video/hero-sm.mp4" aria-hidden="true"></video>
-      <div class="seal" aria-hidden="true"><span>Opening</span><b>soon</b></div>
-    </div>
+    <div class="opener__cue" aria-hidden="true">Scroll<i></i></div>
   </section>
 
-  <div class="tickerbar"><div class="ticker" aria-hidden="true"><div class="ticker__track"><span>Dim sum</span><span>Bao</span><span>Wok fire</span><span>Craft cocktails</span><span>Kokum</span><span>Cashew feni</span><span>Soju</span><span>Cold beer</span><span>Dim sum</span><span>Bao</span><span>Wok fire</span><span>Craft cocktails</span><span>Kokum</span><span>Cashew feni</span><span>Soju</span><span>Cold beer</span><span>Dim sum</span><span>Bao</span><span>Wok fire</span><span>Craft cocktails</span><span>Kokum</span><span>Cashew feni</span><span>Soju</span><span>Cold beer</span><span>Dim sum</span><span>Bao</span><span>Wok fire</span><span>Craft cocktails</span><span>Kokum</span><span>Cashew feni</span><span>Soju</span><span>Cold beer</span></div></div>
-    <button class="motion" type="button" aria-pressed="false" aria-label="Pause motion: the scrolling words and the looping films"><span class="motion__icon" aria-hidden="true"><i></i><i></i></span><span class="motion__label">Pause motion</span></button></div>
-
-  <!-- Signatures: four dark cards on cream -->
-  <section class="light sig" id="signatures" aria-labelledby="sig-title">
-    <header class="head">
-      <h2 id="sig-title">Order these first</h2>
-      <span class="orn" aria-hidden="true"></span>
-    </header>
-    <div class="cards">
-      <article class="card">
-        <div class="card__pic">
-          <img src="assets/v2/img/clip-steamer.webp?v=2" srcset="assets/v2/img/clip-steamer-sm.webp?v=2 720w, assets/v2/img/clip-steamer.webp?v=2 1280w" sizes="(max-width: 820px) 80vw, 24vw" alt="Bamboo steamer of siu mai and crystal dumplings" width="1280" height="720" loading="lazy" decoding="async">
-          <video muted loop playsinline preload="none" data-src="assets/v2/video/steamer.mp4?v=2" aria-hidden="true"></video>
-        </div>
-        <div class="card__body"><h3>Steamer for Two</h3><p>Two baskets of dim sum and a plate of bao, our pick of the day.</p><p class="card__price" data-dish="Steamer for two">799</p></div>
-      </article>
-      <article class="card">
-        <div class="card__pic">
-          <img src="assets/v2/img/clip-baodown.webp?v=2" srcset="assets/v2/img/clip-baodown-sm.webp?v=2 720w, assets/v2/img/clip-baodown.webp?v=2 1280w" sizes="(max-width: 820px) 80vw, 24vw" alt="Two pork belly bao with cucumber and peanut crumb" width="1280" height="720" loading="lazy" decoding="async">
-          <video muted loop playsinline preload="none" data-src="assets/v2/video/baodown.mp4?v=2" aria-hidden="true"></video>
-        </div>
-        <div class="card__body"><h3>Bao Down</h3><p>Pork belly braised three hours in soy and star anise, with hoisin and peanut crumb.</p><p class="card__price" data-dish="Bao Down">320</p></div>
-      </article>
-      <article class="card">
-        <div class="card__pic">
-          <img src="assets/v2/img/card-fever.webp?v=2" srcset="assets/v2/img/card-fever-sm.webp?v=2 720w, assets/v2/img/card-fever.webp?v=2 1200w" sizes="(max-width: 820px) 80vw, 24vw" alt="Konso Fever chicken tossed with green chillies" width="1200" height="675" loading="lazy" decoding="async">
-          <video muted loop playsinline preload="none" data-src="assets/v2/video/fever.mp4?v=2" aria-hidden="true"></video>
-        </div>
-        <div class="card__body"><h3>Konso Fever</h3><p>Double-fried, then tossed on full flame so the green chilli sauce catches and smokes.</p><p class="card__price" data-dish="Konso Fever">from 280</p></div>
-      </article>
-      <article class="card">
-        <div class="card__pic">
-          <img src="assets/v2/img/card-kpop.webp?v=2" srcset="assets/v2/img/card-kpop-sm.webp?v=2 720w, assets/v2/img/card-kpop.webp?v=2 1200w" sizes="(max-width: 820px) 80vw, 24vw" alt="Korean fried wings in a sticky glaze with sesame" width="1200" height="675" loading="lazy" decoding="async">
-          <video muted loop playsinline preload="none" data-src="assets/v2/video/kpop.mp4?v=2" aria-hidden="true"></video>
-        </div>
-        <div class="card__body"><h3>K-Pop Wings</h3><p>Six wings fried twice for a glass-crisp shell, brushed with soy-garlic or gochujang.</p><p class="card__price" data-dish="K-Pop Wings">380</p></div>
-      </article>
+  <section class="film" id="prawn" data-film="prawn" aria-labelledby="prawn-t">
+    <div class="film__stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="film__copy">
+        <div class="beat"><span class="num">01 / 09</span><p class="eyebrow">Prawn to Be Wild</p><h2 id="prawn-t">Pleated by hand.</h2><p>Plump prawn, garlic chives and bamboo shoot, folded into a skin so thin you can count them. With chilli-soy.</p></div>
+        <div class="beat" aria-hidden="true"><p class="eyebrow">What goes in</p><h3>Everything, inside out.</h3></div>
+        <div class="beat"><p class="eyebrow">Prawn to Be Wild</p><h3>Four to a basket.</h3><p>Steamed to order. Never sooner.</p><div class="cta"><a class="btn btn--line" href="#menu">On the menu</a></div></div>
+      </div>
+      <div class="film__tags" aria-hidden="true"><span class="tag" data-x="0.61" data-y="0.28" data-side="l">Wheat-starch skin</span><span class="tag" data-x="0.66" data-y="0.4" data-side="l">Garlic chives</span><span class="tag" data-x="0.8" data-y="0.2" data-side="r">Tiger prawn</span><span class="tag" data-x="0.85" data-y="0.33" data-side="r">Red chilli</span><span class="tag" data-x="0.79" data-y="0.75" data-side="r">Chilli-soy</span></div>
     </div>
   </section>
-
-  <!-- The wok: one moment, full width -->
-  <section class="poster" aria-labelledby="toss-t">
-    <video class="poster__media" muted loop playsinline preload="none" data-poster="assets/v2/img/wokstudio.webp?v=4" data-poster-sm="assets/v2/img/wokstudio-sm.webp?v=4" data-src="assets/v2/video/wokstudio.mp4?v=4" data-src-sm="assets/v2/video/wokstudio-sm.mp4?v=4" aria-hidden="true"></video>
-    <div class="poster__text">
-      <h2 class="poster__word foil" id="toss-t">Toss</h2>
-      <p class="poster__cap">Noodle Around, tossed dry on a high flame.</p>
+  <section class="film" id="crystal" data-film="crystal" aria-labelledby="crystal-t">
+    <div class="film__stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="film__copy">
+        <div class="beat on-dark"><span class="num">02 / 09</span><p class="eyebrow">Crystal Clear</p><h2 id="crystal-t">Nothing to hide.</h2><p>Water chestnut, carrot and edamame in a glass-clear skin. Veg, and proud of it.</p></div>
+        <div class="beat" aria-hidden="true"><p class="eyebrow">What goes in</p><h3>Crunch you can see.</h3></div>
+        <div class="beat"><p class="eyebrow">Crystal Clear</p><h3>A clear favourite.</h3><p>Four to a basket, gone in four bites.</p><div class="cta"><a class="btn btn--line" href="#menu">On the menu</a></div></div>
+      </div>
+      <div class="film__tags" aria-hidden="true"><span class="tag" data-x="0.67" data-y="0.15" data-side="l">Edamame</span><span class="tag" data-x="0.66" data-y="0.63" data-side="l">Carrot</span><span class="tag" data-x="0.775" data-y="0.14" data-side="r">Water chestnut</span><span class="tag" data-x="0.875" data-y="0.47" data-side="r">Wheat-starch skin</span></div>
+    </div>
+  </section>
+  <section class="film" id="siumai" data-film="siumai" aria-labelledby="siumai-t">
+    <div class="film__stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="film__copy">
+        <div class="beat on-dark"><span class="num">03 / 09</span><p class="eyebrow">Siu Mai Goodness</p><h2 id="siumai-t">Goa, folded in.</h2><p>Smoky Goan chouriço and chicken, open-topped and finished with our own chilli oil.</p></div>
+        <div class="beat" aria-hidden="true"><p class="eyebrow">What goes in</p><h3>Chouriço meets chicken.</h3></div>
+        <div class="beat"><p class="eyebrow">Siu Mai Goodness</p><h3>Open-topped. Always.</h3><p>A house signature, straight from the steamer.</p><div class="cta"><a class="btn btn--line" href="#menu">On the menu</a></div></div>
+      </div>
+      <div class="film__tags" aria-hidden="true"><span class="tag" data-x="0.69" data-y="0.17" data-side="l">Wonton skin</span><span class="tag" data-x="0.64" data-y="0.32" data-side="l">Goan chouriço</span><span class="tag" data-x="0.62" data-y="0.65" data-side="l">Chicken</span><span class="tag" data-x="0.79" data-y="0.29" data-side="r">Dried red chilli</span><span class="tag" data-x="0.86" data-y="0.46" data-side="r">Chilli oil</span></div>
+    </div>
+  </section>
+  <section class="film" id="bao" data-film="bao" aria-labelledby="bao-t">
+    <div class="film__stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="film__copy">
+        <div class="beat on-dark"><span class="num">04 / 09</span><p class="eyebrow">Bao Down</p><h2 id="bao-t">Soft. Sticky. Seared.</h2><p>Pork belly braised three hours in soy and star anise, seared to order and tucked into a pillow-soft bun.</p></div>
+        <div class="beat" aria-hidden="true"><p class="eyebrow">What goes in</p><h3>Three hours, one bite.</h3></div>
+        <div class="beat"><p class="eyebrow">Bao Down</p><h3>Two to a plate.</h3><p>Folded, never stacked.</p><div class="cta"><a class="btn btn--line" href="#menu">On the menu</a></div></div>
+      </div>
+      <div class="film__tags" aria-hidden="true"><span class="tag" data-x="0.6" data-y="0.24" data-side="l">Coriander</span><span class="tag" data-x="0.54" data-y="0.4" data-side="l">Hoisin</span><span class="tag" data-x="0.64" data-y="0.56" data-side="l">Pork belly</span><span class="tag" data-x="0.76" data-y="0.18" data-side="r">Steamed bun</span><span class="tag" data-x="0.87" data-y="0.35" data-side="r">Star anise</span><span class="tag" data-x="0.8" data-y="0.54" data-side="r">Cucumber</span></div>
+    </div>
+  </section>
+  <section class="film" id="chonak" data-film="chonak" aria-labelledby="chonak-t">
+    <div class="film__stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="film__copy">
+        <div class="beat on-dark"><span class="num">05 / 09</span><p class="eyebrow">Salt &amp; Pepa</p><h2 id="chonak-t">Crackle first.</h2><p>Goan chonak in a thin, glass-crisp batter, tossed with cracked pepper, fried garlic and green chilli.</p></div>
+        <div class="beat" aria-hidden="true"><p class="eyebrow">What goes in</p><h3>Salt. Pepper. Chonak.</h3></div>
+        <div class="beat"><p class="eyebrow">Salt &amp; Pepa</p><h3>Fresh off the coast.</h3><p>With kasundi mayo for dipping. Also with mushroom or prawns.</p><div class="cta"><a class="btn btn--line" href="#menu">On the menu</a></div></div>
+      </div>
+      <div class="film__tags" aria-hidden="true"><span class="tag" data-x="0.57" data-y="0.32" data-side="l">Kasundi mayo</span><span class="tag" data-x="0.52" data-y="0.43" data-side="l">Black pepper</span><span class="tag" data-x="0.55" data-y="0.56" data-side="l">Chonak</span><span class="tag" data-x="0.8" data-y="0.15" data-side="r">Fried garlic</span><span class="tag" data-x="0.865" data-y="0.52" data-side="r">Green chilli</span></div>
+    </div>
+  </section>
+  <section class="film" id="fever" data-film="fever" aria-labelledby="fever-t">
+    <div class="film__stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="film__copy">
+        <div class="beat on-dark"><span class="num">06 / 09</span><p class="eyebrow">Konso Fever</p><h2 id="fever-t">Catch the fever.</h2><p>Double-fried, then tossed over a roaring flame until the green chilli sauce catches and smokes.</p></div>
+        <div class="beat" aria-hidden="true"><p class="eyebrow">What goes in</p><h3>Full flame.</h3></div>
+        <div class="beat"><p class="eyebrow">Konso Fever</p><h3>Our bestseller.</h3><p>Chicken, paneer or pork belly. Everyone catches it.</p><div class="cta"><a class="btn btn--line" href="#menu">On the menu</a></div></div>
+      </div>
+      <div class="film__tags" aria-hidden="true"><span class="tag" data-x="0.68" data-y="0.19" data-side="l">Green chilli</span><span class="tag" data-x="0.585" data-y="0.37" data-side="l">Green chilli sauce</span><span class="tag" data-x="0.68" data-y="0.58" data-side="l">Double-fried chicken</span><span class="tag" data-x="0.85" data-y="0.18" data-side="r">Garlic</span><span class="tag" data-x="0.89" data-y="0.33" data-side="r">Spring onion</span><span class="tag" data-x="0.86" data-y="0.49" data-side="r">Onion</span></div>
+    </div>
+  </section>
+  <section class="film" id="wings" data-film="wings" aria-labelledby="wings-t">
+    <div class="film__stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="film__copy">
+        <div class="beat on-dark"><span class="num">07 / 09</span><p class="eyebrow">K-Pop Wings</p><h2 id="wings-t">Glass-crisp.</h2><p>Six wings fried twice in a potato-starch crust, brushed with soy-garlic or gochujang.</p></div>
+        <div class="beat" aria-hidden="true"><p class="eyebrow">What goes in</p><h3>Fried twice. Glazed once.</h3></div>
+        <div class="beat"><p class="eyebrow">K-Pop Wings</p><h3>Six to a plate.</h3><p>Soy-garlic or gochujang. Your call.</p><div class="cta"><a class="btn btn--line" href="#menu">On the menu</a></div></div>
+      </div>
+      <div class="film__tags" aria-hidden="true"><span class="tag" data-x="0.6" data-y="0.24" data-side="l">Gochujang glaze</span><span class="tag" data-x="0.55" data-y="0.57" data-side="l">Garlic</span><span class="tag" data-x="0.66" data-y="0.8" data-side="l">Glass-crisp wing</span><span class="tag" data-x="0.83" data-y="0.15" data-side="r">Chilli flakes</span><span class="tag" data-x="0.86" data-y="0.29" data-side="r">Sesame</span><span class="tag" data-x="0.885" data-y="0.54" data-side="r">Spring onion</span></div>
+    </div>
+  </section>
+  <section class="film" id="kokum" data-film="kokum" aria-labelledby="kokum-t">
+    <div class="film__stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="film__copy">
+        <div class="beat on-dark"><span class="num">08 / 09</span><p class="eyebrow">Kokum Feni Sour</p><h2 id="kokum-t">Goa in a glass.</h2><p>Cashew feni shaken hard with kokum and lime under a silky pink foam.</p></div>
+        <div class="beat" aria-hidden="true"><p class="eyebrow">What goes in</p><h3>Shaken, not shy.</h3></div>
+        <div class="beat"><p class="eyebrow">Kokum Feni Sour</p><h3>Happy hour, noon to six.</h3><p>Kokum, feni and soju at the bar.</p><div class="cta"><a class="btn btn--line" href="#menu">On the menu</a></div></div>
+      </div>
+      <div class="film__tags" aria-hidden="true"><span class="tag" data-x="0.67" data-y="0.2" data-side="l">Silky foam</span><span class="tag" data-x="0.62" data-y="0.37" data-side="l">Dried kokum</span><span class="tag" data-x="0.82" data-y="0.32" data-side="r">Lime</span><span class="tag" data-x="0.72" data-y="0.41" data-side="r">Cashew apple</span><span class="tag" data-x="0.82" data-y="0.6" data-side="r">Kokum &amp; feni</span></div>
+    </div>
+  </section>
+  <section class="film" id="noodles" data-film="noodles" aria-labelledby="noodles-t">
+    <div class="film__stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="film__copy">
+        <div class="beat on-dark"><span class="num">09 / 09</span><p class="eyebrow">Honey, I Shrunk the Noodles</p><h2 id="noodles-t">Save room.</h2><p>Flat noodles fried crisp, tossed in hot honey and sesame, crowned with vanilla ice cream.</p></div>
+        <div class="beat" aria-hidden="true"><p class="eyebrow">What goes in</p><h3>Hot, sticky, cold.</h3></div>
+        <div class="beat"><p class="eyebrow">Honey, I Shrunk the Noodles</p><h3>Your table is waiting.</h3><p>Opening soon in Cavelossim, South Goa.</p><div class="cta"><a class="btn" href="#menu">See the menu</a><a class="btn btn--line" href="#find">Find us</a></div></div>
+      </div>
+      <div class="film__tags" aria-hidden="true"><span class="tag" data-x="0.55" data-y="0.15" data-side="l">Crisp noodles</span><span class="tag" data-x="0.53" data-y="0.4" data-side="l">Hot honey</span><span class="tag" data-x="0.48" data-y="0.55" data-side="l">Sesame</span><span class="tag" data-x="0.92" data-y="0.29" data-side="r">Chilli flakes</span><span class="tag" data-x="0.86" data-y="0.5" data-side="r">Vanilla ice cream</span></div>
     </div>
   </section>
 
@@ -120,41 +170,6 @@
     <p class="menu__foot"><span class="diet diet-veg"></span> veg <span class="diet diet-nonveg"></span> non-veg <span class="diet diet-both"></span> either · chillies show the heat. Allergens are on the <a href="menu.html">full menu</a>. At the table, <a href="https://singhgenics.github.io/Garden/menu/table/">turn the revolving menu</a>.</p>
   </section>
 
-  <!-- The bar: the pour, then four glasses -->
-  <section class="barsec" id="bar" aria-labelledby="bar-title">
-    <div class="barsec__top">
-      <div class="barsec__pic">
-        <video class="barsec__media" muted loop playsinline preload="none" data-poster="assets/v2/img/kokumpour.webp" data-poster-sm="assets/v2/img/kokumpour-sm.webp" data-src="assets/v2/video/kokumpour.mp4" data-src-sm="assets/v2/video/kokumpour-sm.mp4" aria-hidden="true"></video>
-      </div>
-      <div class="barsec__text">
-        <h2 id="bar-title">Kokum, feni and soju</h2>
-        <span class="orn orn--left" aria-hidden="true"></span>
-        <p>Cocktails built on Goa's own cashew feni and the coast's tart pink kokum, cold craft beer from up the coast, and zero-proof coolers pressed in house.</p>
-        <p class="barsec__hh">Happy hour, noon to six.</p>
-        <a class="btn btn--line" href="#menu" data-tab="drinks">See the drinks</a>
-      </div>
-    </div>
-    <div class="glasses">
-      <figure class="glass">
-        <img src="assets/v2/cut/drink-kokumsour.webp?v=2" srcset="assets/v2/cut/drink-kokumsour-360.webp?v=2 360w, assets/v2/cut/drink-kokumsour.webp?v=2 800w" sizes="(max-width: 820px) 40vw, 18vw" alt="Kokum feni sour in a coupe with a pink-white foam" width="900" height="1200" loading="lazy" decoding="async">
-        <figcaption>Kokum Feni Sour <b data-dish="Kokum Feni Sour">420</b></figcaption>
-      </figure>
-      <figure class="glass">
-        <img src="assets/v2/cut/drink-gose.webp?v=2" srcset="assets/v2/cut/drink-gose-360.webp?v=2 360w, assets/v2/cut/drink-gose.webp?v=2 800w" sizes="(max-width: 820px) 40vw, 18vw" alt="Pink kokum gose in a tall glass" width="900" height="1200" loading="lazy" decoding="async">
-        <figcaption>Gose Bumps <b data-dish="Gose Bumps">300</b></figcaption>
-      </figure>
-      <figure class="glass">
-        <img src="assets/v2/cut/drink-lychee.webp?v=2" srcset="assets/v2/cut/drink-lychee-360.webp?v=2 360w, assets/v2/cut/drink-lychee.webp?v=2 800w" sizes="(max-width: 820px) 40vw, 18vw" alt="Lychee and lemongrass martini crowned with a whole lychee" width="900" height="1200" loading="lazy" decoding="async">
-        <figcaption>Lychee Lemon-Gras <b data-dish="Lychee Lemon-Gras">440</b></figcaption>
-      </figure>
-      <figure class="glass">
-        <img src="assets/v2/cut/drink-margarita.webp?v=2" srcset="assets/v2/cut/drink-margarita-360.webp?v=2 360w, assets/v2/cut/drink-margarita.webp?v=2 800w" sizes="(max-width: 820px) 40vw, 18vw" alt="Tamarind chilli margarita with a chilli-salt rim" width="900" height="1200" loading="lazy" decoding="async">
-        <figcaption>Tam-Tam Margarita <b data-dish="Tam-Tam Margarita">460</b></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Visit: cream, the green lockup -->
   <section class="light find" id="find" aria-labelledby="find-title">
     <div class="find__text">
       <h2 id="find-title">Cavelossim, South Goa</h2>
@@ -172,16 +187,17 @@
   </section>
 </main>
 
+<div class="reel" aria-hidden="true"><b>01</b><i></i><span>09</span></div>
+
 <footer class="foot">
   <img class="foot__mark" src="assets/v2/brand/konso-wordmark-gold-tight.svg?v=4" alt="Konso" width="762" height="272" loading="lazy">
-  <nav class="foot__links" aria-label="Footer"><a href="#signatures">Signatures</a><a href="#menu">Menu</a><a href="#bar">Bar</a><a href="#find">Visit</a></nav>
+  <nav class="foot__links" aria-label="Footer"><a href="#prawn">Dishes</a><a href="#menu">Menu</a><a href="#find">Visit</a></nav>
   <p class="foot__legal">Dishes shown are styled renders of the Konso menu. © Konso 2026.</p>
 </footer>
 
 <audio id="music" src="assets/v2/audio/konso.mp3" preload="none" loop></audio>
-<script src="assets/v2/vendor/gsap.min.js" defer></script>
-<script src="assets/v2/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/v3/film/manifest.js?v=1"></script>
 <script src="assets/v2/lenis.min.js" defer></script>
-<script src="assets/v2/konso.js?v=13" defer></script>
+<script src="assets/v3/film.js?v=1" defer></script>
 </body>
 </html>

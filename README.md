@@ -3,7 +3,24 @@
 Public site for Konso (Pan Asian Kitchen | Bar), opening soon in Cavelossim, South Goa.
 Live at https://singhgenics.github.io/Konso/ (GitHub Pages, `main`, root).
 
-## The site (rebuilt 2026-11-19)
+## The site (scroll film, rebuilt 2026-11-30)
+
+Styled after scroll-driven product films: each hero dish from the menu is one pinned scene. Scrolling plays it: the dish held up on green, it bursts into its labelled ingredients on cream, then lands plated. Big Prata headline on the left, film on the right.
+
+- `index.html` is **generated** by `python3 src/v3/page.py` from `src/v3/template.html` (dish copy and label positions live in `DISHES` in page.py). The menu block between `<!-- menu:start -->` and `<!-- menu:end -->` is kept as `src/menu-sync.py` wrote it, so menu-sync still works; run page.py after editing copy.
+- `assets/v3/film.js` + `film.css`: the engine (canvas frames, beat fades, labels, reel counter, menu tabs, sound). `assets/v2/konso.css` still styles header, menu, find us and footer.
+- Frames: `assets/v3/film/<dish>/d` (desktop 1440 webp) and `/m` (phone, right 62% crop, 720 wide), plus `meta.json`; `manifest.js` is written by `python3 src/v3/frames.py <dish>` from `src/v3/vraw/<dish>-a.mp4` (burst) and `-b.mp4` (landing).
+- Opening loop: `assets/v3/video/opener.mp4` (+ `-sm`, poster `opener.webp`).
+- Dishes: Prawn to Be Wild, Crystal Clear, Siu Mai Goodness, Bao Down, Salt & Pepa (chonak), Konso Fever, K-Pop Wings, Kokum Feni Sour, Honey, I Shrunk the Noodles.
+
+Making the pictures:
+- Stills: Flow project **Konso Scroll Film** (id in `src/v3/PROJECT_ID`), nano2, free. `src/v3/run.sh <id>` with prompts in `stills.txt` + `style.txt`; per dish `x1` hero on green, `x2` burst on cream, `x3` plated (2 and 3 use 1 as reference). Picks are copied to `raw/<id>.jpg` (raw is git-ignored).
+- Clips: OpenArt project **Konso Scroll Film**, Veo 3.1 Fast, 1080p, 6 s, no audio, first + last frame pinned to the stills (210 credits each). Job ids in `src/v3/openart.tsv`.
+- Labels: x/y are fractions of the full 16:9 frame, read off the burst still (the burst clip ends on it). On phones, labels that do not fit their side are hidden.
+
+The previous site (v2 hero + cards) is in git history before this rebuild.
+
+## Previous site (rebuilt 2026-11-19)
 
 `index.html` is hand-written now (no build step): `assets/v2/konso.css`, `assets/v2/konso.js`, images in `assets/v2/img`, cut-out dishes and ingredients in `assets/v2/cut`, clips in `assets/v2/video`, music in `assets/v2/audio`. **Do not run `src/build.mjs` or `src/patch-scenes.mjs`: they generate the old site and would overwrite this page.** The old full menu page `menu.html` stays in the repo so old links keep working, but nothing links to it; every menu link goes to the revolving menu (singhgenics.github.io/Garden/menu/table/).
 
