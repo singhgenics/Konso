@@ -58,80 +58,120 @@
   /* ---------- the films ---------- */
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ramp = (p, a, b) => clamp((p - a) / (b - a));
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const ease = t => (1 - Math.cos(Math.PI * t)) / 2;            // sine in-out: gentle start and stop, low peak speed
+  const outCubic = t => 1 - Math.pow(1 - t, 3);
   /* where each part of the scroll goes: hero hold, burst, label hold, landing, plated hold */
   const T = { b0: .06, b1: .40, l1: .62, p1: .90 };
-  const frameAt = (p, B, N) => {
+  const frameAt = (p, B, N) => {                                  // fractional frame: the canvas blends the two nearest
     if (p < T.b0) return 0;
-    if (p < T.b1) return Math.round(ease(ramp(p, T.b0, T.b1)) * B);
+    if (p < T.b1) return ease(ramp(p, T.b0, T.b1)) * B;
     if (p < T.l1) return B;
-    if (p < T.p1) return B + Math.round(ease(ramp(p, T.l1, T.p1)) * (N - 1 - B));
+    if (p < T.p1) return B + ease(ramp(p, T.l1, T.p1)) * (N - 1 - B);
     return N - 1;
   };
   const beatAlpha = [
-    p => 1 - ramp(p, .09, .15),                              // hero words
-    p => ramp(p, .37, .43) * (1 - ramp(p, .60, .65)),         // burst words + labels
-    p => ramp(p, .84, .90),                                   // plated words
+    p => 1 - ramp(p, .09, .15),                                   // hero words
+    p => ramp(p, .36, .44) * (1 - ramp(p, .60, .65)),              // burst words + labels
+    p => ramp(p, .83, .91),                                       // plated words
   ];
+  const conn = navigator.connection || {};
+  const lean = !!conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || '');   // slow line or Data Saver: fewer frames
 
-  const films = [...document.querySelectorAll('.film')].map(el => {
+  const films = [...document.querySelectorAll('.film')].map((el, k) => {
     const d = DATA[el.dataset.film]; if (!d) return null;
-    const f = { el, d, stage: el.querySelector('.film__stage'), cv: el.querySelector('canvas'), beats: [...el.querySelectorAll('.beat')],
-      tags: [...el.querySelectorAll('.tag')], imgs: { d: [], m: [] }, top: 0, h: 0, p: 0, last: -1, lastKey: '', loading: { d: false, m: false } };
+    el.style.zIndex = k + 2;
+    const f = { el, d, stage: el.querySelector('.film__stage'), cv: el.querySelector('canvas'), shade: el.querySelector('.film__shade'),
+      beats: [...el.querySelectorAll('.beat')].map(b => ({ el: b, words: [...b.querySelectorAll('.w > span')], rest: [...b.querySelectorAll(':scope > :not(h2):not(h3)')] })),
+      tags: [...el.querySelectorAll('.tag')], imgs: { d: [], m: [] }, top: 0, h: 0, ov: 0, p: 0, pt: 0, c: 0, last: -1, lastKey: '', loading: { d: false, m: false } };
     f.ctx = f.cv.getContext('2d', { alpha: false });
     return f;
   }).filter(Boolean);
+  const dims = (f, kind) => kind === 'm' ? { N: f.d.nm || f.d.n, B: f.d.bm || f.d.b, step: f.d.nm ? 2 : 1 } : { N: f.d.n, B: f.d.b, step: 1 };
 
   const load = (f, kind) => {
     if (f.loading[kind]) return; f.loading[kind] = true;
-    const N = f.d.n, arr = f.imgs[kind], order = [], seen = new Set();
-    for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < N; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
-    [f.d.b, N - 1].forEach(i => { if (!seen.has(i)) order.unshift(i); else { order.splice(order.indexOf(i), 1); order.splice(1, 0, i); } });
+    const { N, B } = dims(f, kind), arr = f.imgs[kind], order = [], seen = new Set();
+    const steps = lean ? [16, 8, 4] : [16, 8, 4, 2, 1];
+    for (const st of steps) for (let i = 0; i < N; i += st) if (!seen.has(i)) { seen.add(i); order.push(i); }
+    [N - 1, B].forEach(i => { const at = order.indexOf(i); if (at > 0) order.splice(at, 1); if (at !== 0) order.splice(1, 0, i); });
     let k = 0; const run = () => {
       if (k >= order.length) return;
       const i = order[k++], img = new Image();
       img.decoding = 'async'; img.src = `${f.d.dir}/${kind}/${String(i + 1).padStart(3, '0')}.webp`;
-      const next = () => { arr[i] = img; if (i === f.last || f.last < 0) { f.last = -1; draw(f); } run(); };
+      const next = () => { arr[i] = img; const now = frameAt(f.p, dims(f, kind).B, N); if (Math.abs(i - now) < 9) { f.last = -1; draw(f); } run(); };
       (img.decode ? img.decode() : new Promise(r => img.onload = r)).then(next, () => run());
     };
-    for (let c = 0; c < 4; c++) run();
+    for (let c = 0; c < (phone ? 3 : 4); c++) run();
   };
-  const nearest = (arr, i) => { if (arr[i]) return arr[i]; for (let r = 1; r < arr.length + 2; r++) { if (arr[i - r]) return arr[i - r]; if (arr[i + r]) return arr[i + r]; } return null; };
+  /* the loaded frames either side of a fractional position (frames may still be filling in) */
+  const around = (arr, fi, N) => {
+    const i = Math.floor(fi);
+    let a = i; while (a >= 0 && !arr[a]) a--;
+    let b = Math.min(N - 1, i + 1); while (b < N && !arr[b]) b++;
+    if (a < 0 && b >= N) return null;
+    if (a < 0) return { a: arr[b], b: null, t: 0, key: b };
+    if (b >= N || b - a > 24) return { a: arr[a], b: null, t: 0, key: a };
+    return { a: arr[a], b: arr[b], t: b === a ? 0 : (fi - a) / (b - a), key: a + '/' + b };
+  };
 
   let W = 0, H = 0, DPR = 1, phone = phoneQ.matches;
   const geo = (f, iw, ih) => {          // where the frame sits on the stage
-    if (phone) { const s = W / iw * 1.08, h = ih * s; return { s, ox: (W - iw * s) / 2, oy: Math.min(H - h - 24, Math.max(barH() + 250, (H - h) / 2 + 70)) }; }
-    const s = Math.min(W / iw, H / ih) * 1.0; return { s, ox: W - iw * s, oy: (H - ih * s) / 2 }; /* whole frame, right-aligned; the stage colour fills the rest */
+    if (phone) { const s = W / iw * 1.08, h = ih * s; return { s, ox: (W - iw * s) / 2, oy: Math.min(H - h - 24, Math.max(textBottom(f) + 16, (H - h) / 2 + 70)) }; }
+    const s = Math.min(W / iw, H / ih); return { s, ox: W - iw * s, oy: (H - ih * s) / 2 }; /* whole frame, right-aligned; the stage colour fills the rest */
   };
+  const textBottom = f => f.tb || 300;
   const draw = f => {
-    const p = f.p, N = f.d.n, i = frameAt(p, f.d.b, N), kind = phone ? 'm' : 'd';
-    const img = nearest(f.imgs[kind], i);
-    const bg = f.d.bg[i] || f.d.bg[0];
-    if (img && (i !== f.last || f.lastKey !== kind + W + H)) {
-      f.ctx.fillStyle = bg; f.ctx.fillRect(0, 0, f.cv.width, f.cv.height);
-      const g = geo(f, img.naturalWidth, img.naturalHeight);
-      f.ctx.drawImage(img, g.ox * DPR, g.oy * DPR, img.naturalWidth * g.s * DPR, img.naturalHeight * g.s * DPR);
-      f.last = arr_has(f.imgs[kind], i) ? i : -1; f.lastKey = kind + W + H;
-      f.stage.style.backgroundColor = bg;
+    const p = f.p, kind = phone ? 'm' : 'd', { N, B, step } = dims(f, kind), arr = f.imgs[kind];
+    const fi = frameAt(p, B, N), q = Math.round(fi * 32) / 32, nb = around(arr, fi, N);
+    const bg = f.d.bg[Math.min(f.d.bg.length - 1, Math.round(fi * step))] || f.d.bg[0];
+    if (nb && (q !== f.last || f.lastKey !== kind + W + H + nb.key)) {
+      const ctx = f.ctx, iw = nb.a.naturalWidth, ih = nb.a.naturalHeight, g = geo(f, iw, ih);
+      const x = g.ox * DPR, y = g.oy * DPR, w = iw * g.s * DPR, h = ih * g.s * DPR;
+      ctx.globalAlpha = 1; ctx.fillStyle = bg; ctx.fillRect(0, 0, f.cv.width, f.cv.height);
+      ctx.drawImage(nb.a, x, y, w, h);
+      if (nb.b && nb.t > .02) { ctx.globalAlpha = nb.t; ctx.drawImage(nb.b, x, y, w, h); ctx.globalAlpha = 1; }   // sub-frame blend
+      f.last = q; f.lastKey = kind + W + H + nb.key;
+      if (f.bgNow !== bg) { f.stage.style.backgroundColor = bg; f.bgNow = bg; }
     }
-    f.beats.forEach((b, k) => { const a = beatAlpha[k](p); b.style.opacity = a; b.style.transform = `translate3d(0,${(1 - a) * (k === 0 ? -24 : 28)}px,0)`; b.style.visibility = a < .01 ? 'hidden' : 'visible'; });
+    /* words rise out of a mask one after another; the line under them follows */
+    f.beats.forEach((b, k) => {
+      const a = beatAlpha[k](p), n = b.words.length, out = k === 0 || (k === 1 && p > .5);
+      b.el.style.visibility = a < .005 ? 'hidden' : 'visible';
+      b.words.forEach((w, i) => {
+        const ai = outCubic(clamp(a * (1 + n * .14) - (out ? (n - 1 - i) : i) * .14));
+        w.style.transform = `translate3d(0,${((1 - ai) * (out ? -108 : 108)).toFixed(1)}%,0)`;
+      });
+      const ar = outCubic(clamp(a * 1.5 - .5));
+      b.rest.forEach(r => { r.style.opacity = ar; r.style.transform = `translate3d(0,${((1 - ar) * 14).toFixed(1)}px,0)`; });
+    });
     const la = beatAlpha[1](p);
     if (f.tags.length) {
       const iw = phone ? f.d.mw : f.d.dw, ih = phone ? f.d.mh : f.d.dh, g = geo(f, iw, ih);
       f.tags.forEach((t, k) => {
         let x = +t.dataset.x, y = +t.dataset.y; if (phone) x = (x - f.d.crop) / (1 - f.d.crop);
-        const a = clamp(la * 1.4 - k * .08); const off = x < 0 || x > 1 || t.dataset.hide === '1';
+        const a = outCubic(clamp(la * 1.5 - k * .09)); const off = x < 0 || x > 1 || t.dataset.hide === '1';
         t.style.opacity = off ? 0 : a; t.style.visibility = off || a < .01 ? 'hidden' : 'visible';
-        t.style.transform = `translate3d(${(g.ox + x * iw * g.s).toFixed(1)}px,${(g.oy + y * ih * g.s).toFixed(1)}px,0) translate(${t.dataset.side === 'l' ? '-100%' : '0'},-50%)`;
+        t.style.transform = `translate3d(${(g.ox + x * iw * g.s).toFixed(1)}px,${(g.oy + y * ih * g.s + (1 - a) * 10).toFixed(1)}px,0) translate(${t.dataset.side === 'l' ? '-100%' : '0'},-50%)`;
       });
     }
   };
-  const arr_has = (arr, i) => !!arr[i];
+  /* as the next scene slides over, this one settles back: a touch smaller, a touch darker */
+  const cover = f => {
+    const c = f.c;
+    f.stage.style.transform = c > 0 ? `translate3d(0,${(-c * 6).toFixed(2)}vh,0) scale(${(1 - c * .06).toFixed(4)})` : '';
+    if (f.shade) f.shade.style.opacity = (c * .45).toFixed(3);
+  };
 
   const measure = () => {
     phone = phoneQ.matches; root.style.setProperty('--bar-h', barH() + 'px'); W = innerWidth; H = innerHeight; DPR = Math.min(devicePixelRatio || 1, 2);
-    films.forEach(f => { f.top = f.el.getBoundingClientRect().top + scrollY; f.h = f.el.offsetHeight - H; f.cv.width = Math.round(W * DPR); f.cv.height = Math.round(H * DPR); f.last = -1; });
-    /* labels that would run off the screen point the other way */
+    films.forEach(f => {
+      f.top = f.el.getBoundingClientRect().top + scrollY;
+      f.ov = -parseFloat(getComputedStyle(f.el).marginBottom) || 0;     // how far the next scene overlaps this one
+      f.h = Math.max(1, f.el.offsetHeight - H - f.ov);
+      f.cv.width = Math.round(W * DPR); f.cv.height = Math.round(H * DPR); f.last = -1;
+      if (phone) { let tb = 0; f.beats.forEach(b => { const vis = b.el.style.visibility; b.el.style.visibility = 'hidden'; const r = b.el.getBoundingClientRect(), sr = f.stage.getBoundingClientRect(); tb = Math.max(tb, r.bottom - sr.top); b.el.style.visibility = vis; }); f.tb = tb; }
+    });
+    /* labels that would run off the screen point the other way (phones: they step aside) */
     films.forEach(f => {
       if (!f.tags.length) return;
       const iw = phone ? f.d.mw : f.d.dw, ih = phone ? f.d.mh : f.d.dh, g = geo(f, iw, ih);
@@ -150,29 +190,56 @@
   const counter = document.querySelector('.reel');
   const tick = force => {
     const y = scrollY;
-    films.forEach((f, k) => {
-      const near = y > f.top - H * 1.6 && y < f.top + f.h + H;
+    films.forEach(f => {
+      const near = y > f.top - H * 1.8 && y < f.top + f.h + f.ov + H;
       if (near) load(f, phone ? 'm' : 'd');
       if (!near && !force) return;
-      const p = clamp((y - f.top) / f.h);
-      if (force || p !== f.p || f.last < 0) { f.p = p; draw(f); }
+      f.pt = clamp((y - f.top) / f.h);
+      const c = f.ov ? clamp((y - f.top - f.h) / f.ov) : 0;
+      if (c !== f.c) { f.c = c; cover(f); }
+      if (force) { f.p = f.pt; draw(f); } else if (f.pt !== f.p || f.last < 0) glide();
     });
     if (counter) {
-      const k = films.findIndex(f => y >= f.top - H * .5 && y < f.top + f.h + H * .5);
+      const k = films.findIndex(f => y >= f.top - H * .5 && y < f.top + f.h + f.ov * .5);
       counter.classList.toggle('is-on', k >= 0);
       if (k >= 0) { counter.querySelector('b').textContent = String(k + 1).padStart(2, '0'); counter.style.setProperty('--p', clamp((y - films[k].top) / films[k].h)); }
     }
   };
+  /* the picture eases toward the scroll position (touch flicks and keyboard jumps glide instead of snapping) */
+  let gliding = false, tPrev = 0;
+  const RATE = lenis ? 22 : 12;    // Lenis already smooths the wheel, so follow it closely
+  const step = now => {
+    const dt = Math.min(64, now - (tPrev || now)); tPrev = now;
+    const k = 1 - Math.exp(-dt / 1000 * RATE);
+    let busy = false;
+    films.forEach(f => {
+      const d = f.pt - f.p;
+      if (Math.abs(d) > .0002) { f.p += d * k; busy = true; draw(f); }
+      else if (d !== 0 || f.last < 0) { f.p = f.pt; draw(f); }
+    });
+    if (busy) requestAnimationFrame(step); else { gliding = false; tPrev = 0; }
+  };
+  function glide() { if (!gliding) { gliding = true; requestAnimationFrame(step); } }
   let queued = false;
   const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; tick(); }); } };
   addEventListener('scroll', onScroll, { passive: true });
   if (lenis) lenis.on('scroll', onScroll);
-  addEventListener('resize', measure); phoneQ.addEventListener('change', () => { setFold(phoneQ.matches); measure(); });
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(measure, 120); });
+  phoneQ.addEventListener('change', () => { setFold(phoneQ.matches); measure(); });
   addEventListener('load', measure); measure();
+  if (document.fonts) document.fonts.ready.then(measure);
 
-  /* header hairline once the page moves */
-  const solid = () => bar && bar.classList.toggle('is-solid', scrollY > 8);
-  addEventListener('scroll', solid, { passive: true }); solid();
+  /* header: hairline once the page moves; on phones it tucks away while you scroll down and returns when you scroll up */
+  let lastY = scrollY;
+  const headerState = () => {
+    const y = scrollY; if (!bar) return;
+    bar.classList.toggle('is-solid', y > 8);
+    if (phone) { if (y > lastY + 6 && y > 160) bar.classList.add('is-tucked'); else if (y < lastY - 6 || y < 160) bar.classList.remove('is-tucked'); }
+    else bar.classList.remove('is-tucked');
+    lastY = y;
+  };
+  addEventListener('scroll', headerState, { passive: true }); headerState();
+  document.addEventListener('focusin', e => { if (bar && bar.contains(e.target)) bar.classList.remove('is-tucked'); });
 })();
 
 /* Music: the visitor turns it on; fades in and out */

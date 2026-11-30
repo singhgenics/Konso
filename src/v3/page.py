@@ -32,6 +32,10 @@ DISHES = [
       burst='Hot, sticky, cold.', tags=[('Crisp noodles', .55, .15, 'l'), ('Hot honey', .53, .40, 'l'), ('Sesame', .48, .55, 'l'), ('Chilli flakes', .92, .29, 'r'), ('Vanilla ice cream', .86, .50, 'r')], plate='Your table is waiting.', pline='Opening soon in Cavelossim, South Goa.', last=True),
 ]
 
+def words(t):
+    # each word in its own mask so headlines rise in word by word
+    return ' '.join(f'<span class="w"><span>{w}</span></span>' for w in t.split(' '))
+
 def film(d, k, total):
     tags = ''.join(f'<span class="tag" data-x="{x}" data-y="{y}" data-side="{s}">{html.escape(t)}</span>' for t, x, y, s in d['tags'])
     dark = '' if d.get('cream') else ' on-dark'
@@ -41,10 +45,11 @@ def film(d, k, total):
   <section class="film" id="{d['id']}" data-film="{d['id']}" aria-labelledby="{d['id']}-t">
     <div class="film__stage">
       <canvas aria-hidden="true"></canvas>
+      <div class="film__shade" aria-hidden="true"></div>
       <div class="film__copy">
-        <div class="beat{dark}"><span class="num">{k:02d} / {total:02d}</span><p class="eyebrow">{d['dish']}</p><h2 id="{d['id']}-t">{d['hero']}</h2><p>{d['line']}</p></div>
-        <div class="beat" aria-hidden="true"><p class="eyebrow">What goes in</p><h3>{d['burst']}</h3></div>
-        <div class="beat"><p class="eyebrow">{d['dish']}</p><h3>{d['plate']}</h3><p>{d['pline']}</p>{cta}</div>
+        <div class="beat{dark}"><span class="num">{k:02d} / {total:02d}</span><p class="eyebrow">{d['dish']}</p><h2 id="{d['id']}-t" aria-label="{d['hero']}">{words(d['hero'])}</h2><p>{d['line']}</p></div>
+        <div class="beat" aria-hidden="true"><p class="eyebrow">What goes in</p><h3>{words(d['burst'])}</h3></div>
+        <div class="beat"><p class="eyebrow">{d['dish']}</p><h3 aria-label="{d['plate']}">{words(d['plate'])}</h3><p>{d['pline']}</p>{cta}</div>
       </div>
       <div class="film__tags" aria-hidden="true">{tags}</div>
     </div>

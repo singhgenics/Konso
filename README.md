@@ -10,7 +10,8 @@ Styled after scroll-driven product films: each hero dish from the menu is one pi
 - `index.html` is **generated** by `python3 src/v3/page.py` from `src/v3/template.html` (dish copy and label positions live in `DISHES` in page.py). The menu block between `<!-- menu:start -->` and `<!-- menu:end -->` is kept as `src/menu-sync.py` wrote it, so menu-sync still works; run page.py after editing copy.
 - `assets/v3/film.js` + `film.css`: the engine (canvas frames, beat fades, labels, reel counter, menu tabs, sound). `assets/v2/konso.css` still styles header, menu, find us and footer.
 - Frames: `assets/v3/film/<dish>/d` (desktop 1440 webp) and `/m` (phone, right 62% crop, 720 wide), plus `meta.json`; `manifest.js` is written by `python3 src/v3/frames.py <dish>` from `src/v3/vraw/<dish>-a.mp4` (burst) and `-b.mp4` (landing).
-- Opening loop: `assets/v3/video/opener.mp4` (+ `-sm`, poster `opener.webp`).
+- Opening loop (bamboo steamer stack, lid floating on steam; OpenArt Veo loop, 2026-11-30): `assets/v3/video/opener.mp4` (+ `-sm`, poster `opener.webp`).
+- Smoothness (2026-11-30): desktop frames are every source frame (24 fps, 1280 webp q64, light hqdn3d temporal denoise); phones get every second frame (640 webp q58); the canvas blends the two nearest frames and eases toward the scroll position, the mapping uses a sine ease. Scenes overlap by one screen (`.film` margin-bottom -100vh): the next slides over the pinned one, which shrinks and dims; the menu slides over the last scene. Headlines rise word by word (page.py wraps each word). Phones: header tucks away while scrolling down, strip hidden, Data Saver or 2G/3G loads every 4th frame only. Measured 60 fps (p99 16.8 ms) desktop at 2x DPR and phone at 4x CPU throttle.
 - Dishes: Prawn to Be Wild, Crystal Clear, Siu Mai Goodness, Bao Down, Salt & Pepa (chonak), Konso Fever, K-Pop Wings, Kokum Feni Sour, Honey, I Shrunk the Noodles.
 
 Making the pictures:
