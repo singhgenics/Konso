@@ -1,3 +1,8 @@
+/* Hallmark · checked: 2026-11-30 · genre: editorial (inferred)
+ * floor: 7a, 20, 48, 50 fixed · 63 (copy) and 67 (brand labels) open on purpose · structural: layout gates printed, not rebuilt
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · answered 67 · tracked uppercase labels are the Konso brand kit's label style (DESIGN.md) · the logo and menus use the same lettering */
+/* Hallmark · answered 2b · .foil is the raster gold-foil wordmark treatment, not a gradient */
 /* Konso, 2026-11-24 rework: warm rice-paper pages with green ink, chilli-red seal and ticker, arched food windows;
    bottle green is kept for the header, the wok film, the bar and the footer. */
 @font-face{font-family:"Prata";src:url("fonts/Prata-Regular.woff2") format("woff2");font-display:swap}
@@ -17,6 +22,19 @@
   --btn:#10301C;--btn-ink:#F7F1E3;--btn-line:#10301C;
   --gold:#D89D3C;
   --gold-hi:#F0BE62;
+  --room:#0B2A14;          /* surface in the bottle-green rooms */
+  --steam:#F2E8D2;         /* ink in the rooms */
+  --quiet:#C9BFA4;         /* muted ink in the rooms */
+  --seal-cream:#FBEFD8;    /* seal, ticker and sound-button paper */
+  --gold-28:rgba(216,157,60,.28);
+  --gold-16:rgba(216,157,60,.16);
+  --gold-14:rgba(216,157,60,.14);
+  --gold-hi-08:rgba(240,190,98,.08);
+  --bar-glass:rgba(6,24,13,.9);
+  --mask-on:#000;          /* opaque stop for mask gradients */
+  --veg:#4CAF5A;
+  --nonveg:#C0562E;
+  --heat:#E25A3A;
   --line:rgba(16,48,28,.2);
   --cream:#F7F1E3;         /* the logo's paper */
   --cream-2:#EFE6D2;
@@ -33,7 +51,7 @@
   color-scheme:light;
 }
 /* dark rooms: header, wok film, bar, footer */
-.strip,.bar,.poster,.barsec,.foot,.hero{--surface:#0B2A14;--ink:#F2E8D2;--muted:#C9BFA4;--accent:#F0BE62;--line:rgba(216,157,60,.28);--rule:rgba(216,157,60,.16);--btn:#D89D3C;--btn-ink:#06180D;--btn-line:#F0BE62;color:var(--ink);color-scheme:dark}
+.strip,.bar,.poster,.barsec,.foot,.hero{--surface:var(--room);--ink:var(--steam);--muted:var(--quiet);--accent:var(--gold-hi);--line:var(--gold-28);--rule:var(--gold-16);--btn:var(--gold);--btn-ink:var(--bg);--btn-line:var(--gold-hi);color:var(--ink);color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-color:var(--gold) var(--paper);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 html.lenis,html.lenis body{height:auto}
@@ -62,21 +80,21 @@ p,dl,dd,figure{margin:0}
 .head{text-align:center;max-width:var(--max);margin:0 auto}
 .head h2{font-size:clamp(30px,3vw,44px);letter-spacing:-.015em}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;background:var(--btn);color:var(--btn-ink);border:1.5px solid var(--btn);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;border-radius:999px;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .16s var(--ease)} /* taste-skill-ignore: the brand kit's label style */
-.btn:hover{background:var(--chilli);border-color:var(--chilli);color:#fff}
-.strip .btn:hover,.bar .btn:hover,.barsec .btn:hover,.foot .btn:hover,.hero .btn:hover{background:#F0BE62;border-color:#F0BE62;color:var(--bg)}
+.btn:hover{background:var(--chilli);border-color:var(--chilli);color:var(--cream)}
+.strip .btn:hover,.bar .btn:hover,.barsec .btn:hover,.foot .btn:hover,.hero .btn:hover{background:var(--gold-hi);border-color:var(--gold-hi);color:var(--bg)}
 .btn:active{transform:scale(.97)}
 .btn--line{background:transparent;color:var(--btn-line);border-color:var(--btn-line)}
 .btn--line:hover{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
-.bar .btn--line:hover,.barsec .btn--line:hover{background:#D89D3C;border-color:#D89D3C;color:var(--bg)}
+.bar .btn--line:hover,.barsec .btn--line:hover{background:var(--gold);border-color:var(--gold);color:var(--bg)}
 .btn--green{}
-.foil{background:#D89D3C url("img/foil.webp") center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:.12em .04em .08em;margin:-.12em -.04em -.08em} /* taste-skill-ignore: gold foil lettering is the brand wordmark treatment (raster foil, not a gradient) */
+.foil{background:var(--gold) url("img/foil.webp") center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:.12em .04em .08em;margin:-.12em -.04em -.08em} /* taste-skill-ignore: gold foil lettering is the brand wordmark treatment (raster foil, not a gradient) */
 
 /* Info strip and header */
-.strip{display:flex;justify-content:space-between;gap:24px;padding:8px var(--gut);background:var(--bg-2);font-size:12px;color:var(--muted);letter-spacing:.04em;border-bottom:1px solid rgba(216,157,60,.14)}
+.strip{display:flex;justify-content:space-between;gap:24px;padding:8px var(--gut);background:var(--bg-2);font-size:12px;color:var(--muted);letter-spacing:.04em;border-bottom:1px solid var(--gold-14)}
 .strip p:first-child{display:flex;gap:28px}
-.bar{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:14px var(--gut);background:var(--bg);border-bottom:1px solid transparent;transition:border-color .3s ease,background-color .3s ease}
+.bar{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px;padding:14px var(--gut);background:var(--bg);border-bottom:1px solid transparent;transition:border-color .3s ease,background-color .3s ease}
 /* once content scrolls under it, the bar becomes a translucent material (bright top edge, soft blur) */
-.bar.is-solid{border-bottom-color:rgba(216,157,60,.16);background:rgba(6,24,13,.9);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 1px 0 rgba(240,190,98,.08)}
+.bar.is-solid{border-bottom-color:var(--gold-16);background:var(--bar-glass);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 1px 0 var(--gold-hi-08)}
 .bar__mark{display:flex;align-items:center;width:fit-content;min-height:44px}
 .bar__mark img{height:34px;width:auto}
 .bar__links{display:flex;justify-content:center;gap:clamp(12px,2.6vw,40px);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase} /* taste-skill-ignore: the brand kit's label style */
@@ -100,7 +118,7 @@ p,dl,dd,figure{margin:0}
 
 /* Hero: words left, the dumpling right */
 .hero{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;background:var(--bg);min-height:max(560px,calc(100svh - 110px));padding:clamp(40px,7vh,80px) max(var(--gut),calc((100vw - 1440px) / 2))}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(4,18,9,.82) 0%,rgba(4,18,9,.5) 30%,rgba(4,18,9,0) 56%)} /* a scrim so the words read on the film */
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--bg-2) 82%,transparent) 0%,color-mix(in srgb,var(--bg-2) 50%,transparent) 30%,transparent 56%)} /* a scrim so the words read on the film */
 .hero__text{position:relative;z-index:2;max-width:min(40vw,560px)}
 .hero__title{font-size:clamp(38px,4.4vw,68px);line-height:1.04;letter-spacing:-.02em;max-width:7.6em} /* three short lines, clear of the dumpling */
 .hero__title .foil{background:none;-webkit-text-fill-color:var(--gold-hi);color:var(--gold-hi);padding:0;margin:0}
@@ -110,7 +128,7 @@ p,dl,dd,figure{margin:0}
 .hero__media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--bg);
   transform:scale(1.03);transition:transform 1.2s var(--ease)}
 .hero .seal{left:auto;right:max(var(--gut),calc((100vw - 1440px) / 2));bottom:clamp(24px,7%,64px);z-index:2}
-.seal{position:absolute;left:-4%;bottom:7%;z-index:2;width:clamp(96px,9vw,128px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--chilli);color:#FBEFD8;box-shadow:inset 0 0 0 4px var(--chilli),inset 0 0 0 5.5px rgba(251,239,216,.75);transform:rotate(-9deg);font-family:var(--display);line-height:1.05}
+.seal{position:absolute;left:-4%;bottom:7%;z-index:2;width:clamp(96px,9vw,128px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--chilli);color:var(--seal-cream);box-shadow:inset 0 0 0 4px var(--chilli),inset 0 0 0 5.5px color-mix(in srgb,var(--seal-cream) 75%,transparent);transform:rotate(-9deg);font-family:var(--display);line-height:1.05}
 .seal span{font-size:clamp(12px,1.05vw,14px);letter-spacing:.14em;text-transform:uppercase}
 .seal b{font-weight:400;font-size:clamp(22px,2.1vw,30px)}
 .is-ready .hero__media{transform:none}
@@ -118,12 +136,12 @@ p,dl,dd,figure{margin:0}
 
 /* Ticker: chilli-red band of what we cook. The Pause motion pill stops it and every looping film (WCAG 2.2.2). */
 .tickerbar{position:relative;background:var(--chilli)}
-.ticker{background:var(--chilli);color:#FBEFD8;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--display);font-size:clamp(18px,1.8vw,24px);
-  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 230px),transparent calc(100% - 190px));mask-image:linear-gradient(to right,#000 calc(100% - 230px),transparent calc(100% - 190px))}
-.motion{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:var(--gut);top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:10px;min-width:44px;min-height:44px;padding:0 16px;border-radius:999px;background:#FBEFD8;color:var(--chilli);font:600 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;transition:background .2s ease,transform .16s var(--ease)} /* taste-skill-ignore: the brand kit's label style */
-.motion:hover{background:#fff}
+.ticker{background:var(--chilli);color:var(--seal-cream);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--display);font-size:clamp(18px,1.8vw,24px);
+  -webkit-mask-image:linear-gradient(to right,var(--mask-on) calc(100% - 230px),transparent calc(100% - 190px));mask-image:linear-gradient(to right,var(--mask-on) calc(100% - 230px),transparent calc(100% - 190px))}
+.motion{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:var(--gut);top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:10px;min-width:44px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--seal-cream);color:var(--chilli);font:600 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;transition:background .2s ease,transform .16s var(--ease)} /* taste-skill-ignore: the brand kit's label style */
+.motion:hover{background:var(--cream)}
 .motion:active{transform:translateY(-50%) scale(.96)}
-.motion:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.motion:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
 .motion__icon{display:flex;gap:3px;height:12px}
 .motion__icon i{display:block;width:3px;height:100%;background:currentColor;border-radius:1px}
 .motion[aria-pressed=true] .motion__icon i:first-child{width:11px;border-radius:0;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -131,7 +149,7 @@ p,dl,dd,figure{margin:0}
 .is-still .ticker__track{animation-play-state:paused}
 .ticker__track{display:inline-flex;animation:tick 38s linear infinite;will-change:transform}
 .ticker__track span{display:inline-flex;align-items:center;padding-right:1.1em}
-.ticker__track span::after{content:"";width:.34em;height:.34em;margin-left:1.1em;background:#F0BE62;transform:rotate(45deg)}
+.ticker__track span::after{content:"";width:.34em;height:.34em;margin-left:1.1em;background:var(--gold-hi);transform:rotate(45deg)}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 /* Paper bands */
@@ -155,7 +173,7 @@ p,dl,dd,figure{margin:0}
 /* The wok: one full-width moment */
 .poster{background:var(--bg);position:relative;isolation:isolate;min-height:min(88svh,820px);display:grid;align-content:center;padding:0 var(--gut);overflow:hidden}
 .poster__media{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;}
-.poster::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(4,18,9,.72),rgba(4,18,9,0) 62%);pointer-events:none}
+.poster::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg-2) 72%,transparent),transparent 62%);pointer-events:none}
 .poster__text{max-width:min(38%,460px);position:relative;z-index:1}
 .poster__word{font-size:clamp(56px,6.6vw,96px);line-height:.95;letter-spacing:-.025em}
 .poster__cap{margin-top:14px;font-size:16px;color:var(--ink)}
@@ -176,7 +194,7 @@ p,dl,dd,figure{margin:0}
 .msec__head h3{font-size:clamp(26px,2.4vw,34px)}
 .msec__sub{margin-top:6px;font-size:13px;letter-spacing:.04em;color:var(--accent)}
 .msec__lede{margin-top:6px;font-size:13.5px;color:var(--muted)}
-.mlist{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,72px);
+.mlist{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,72px);
   background:linear-gradient(to right,transparent calc(50% - .5px),var(--line) calc(50% - .5px),var(--line) calc(50% + .5px),transparent calc(50% + .5px))}
 .mi{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;padding:14px 0}
 .mi__img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:var(--bg)}
@@ -192,11 +210,11 @@ p,dl,dd,figure{margin:0}
 .mi--note strong{font-family:var(--display);font-weight:400;font-size:16px;color:var(--chilli);margin-right:6px}
 .diet{display:inline-block;width:11px;height:11px;border:1.5px solid;border-radius:2px;vertical-align:-1px;position:relative;flex:none}
 .diet::after{content:"";position:absolute;inset:2px;border-radius:50%;background:currentColor}
-.diet-veg{color:#4CAF5A}
-.diet-nonveg{color:#C0562E}
+.diet-veg{color:var(--veg)}
+.diet-nonveg{color:var(--nonveg)}
 .diet-both{color:var(--accent)}
 .heat{display:inline-flex;gap:1px;flex:none}
-.heat svg{width:8px;height:11px;fill:#E25A3A}
+.heat svg{width:8px;height:11px;fill:var(--heat)}
 .menu__foot{max-width:1140px;margin:56px auto 0;text-align:center;font-size:13px;color:var(--muted)}
 .menu__foot .diet{margin:0 3px 0 8px}
 .menu__foot a{color:var(--chilli);padding:.75em 0}
@@ -260,7 +278,7 @@ p,dl,dd,figure{margin:0}
   .strip{justify-content:center}
   .strip p:first-child{gap:16px}
   .strip p:first-child span:not(:last-child){display:none}
-  .bar{grid-template-columns:1fr auto;gap:0 12px;padding:8px max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+  .bar{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
   /* every section stays one tap away: a second row of links under the mark (the ghost button just repeats "Menu") */
   .bar__mark{min-height:36px}
   .bar__links{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:0;font-size:12px;letter-spacing:.14em}
@@ -270,7 +288,7 @@ p,dl,dd,figure{margin:0}
   .bar__menu{min-height:40px;padding:0 14px;font-size:11px;letter-spacing:.14em}
   .motion{right:16px;padding:0}
   .motion__label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .ticker{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 80px),transparent calc(100% - 56px));mask-image:linear-gradient(to right,#000 calc(100% - 80px),transparent calc(100% - 56px))}
+  .ticker{-webkit-mask-image:linear-gradient(to right,var(--mask-on) calc(100% - 80px),transparent calc(100% - 56px));mask-image:linear-gradient(to right,var(--mask-on) calc(100% - 80px),transparent calc(100% - 56px))}
   .msec{margin-top:0;border-top:1px solid var(--rule)}
   .msec.is-fold .msec__head{text-align:left}
   .msec.is-fold .msec__sub{margin:-8px 0 8px}
@@ -280,7 +298,7 @@ p,dl,dd,figure{margin:0}
   .sound__label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   /* the film fills the screen below the header; the words sit at the bottom on a scrim; overflow stays hidden (older iPhones ignore overflow-x:clip) */
   .hero{align-items:end;min-height:max(520px,calc(100svh - 134px));padding:24px 16px 28px;text-align:left}
-  .hero::before{background:linear-gradient(0deg,rgba(4,18,9,.92) 0%,rgba(4,18,9,.7) 34%,rgba(4,18,9,0) 64%)}
+  .hero::before{background:linear-gradient(0deg,color-mix(in srgb,var(--bg-2) 92%,transparent) 0%,color-mix(in srgb,var(--bg-2) 70%,transparent) 34%,transparent 64%)}
   .hero__text{max-width:none;min-width:0}
   .hero .seal{left:16px;right:auto;top:20px;bottom:auto;width:84px}
   .poster::after{display:none}
@@ -299,17 +317,17 @@ p,dl,dd,figure{margin:0}
   .poster__media{position:relative;inset:auto;z-index:0;height:auto;aspect-ratio:3/4;margin:24px -16px 0;width:calc(100% + 32px);max-width:none}
   .poster__word{font-size:clamp(52px,16vw,72px)}
   .menu{padding:64px 16px 48px}
-  .mlist{grid-template-columns:1fr;background:none}
+  .mlist{grid-template-columns:minmax(0,1fr);background:none}
   .mi{grid-template-columns:56px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
   .mi__img{width:56px;height:56px}
   .mi__name{font-size:16px}
   .barsec{padding:56px 16px}
-  .barsec__top{grid-template-columns:1fr;text-align:center}
+  .barsec__top{grid-template-columns:minmax(0,1fr);text-align:center}
   .barsec .orn--left{margin-left:auto}
   .barsec__text p{margin-left:auto;margin-right:auto}
-  .glasses{grid-template-columns:1fr 1fr;row-gap:36px}
+  .glasses{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:36px}
   .glass img{height:clamp(170px,26vh,240px)}
-  .find{grid-template-columns:1fr;padding:56px 16px;text-align:center}
+  .find{grid-template-columns:minmax(0,1fr);padding:56px 16px;text-align:center}
   .find .orn--left{margin-left:auto}
   .find__hours{margin:24px auto 28px}
   .find__logo{order:-1;width:min(72vw,320px)}
@@ -321,12 +339,12 @@ p,dl,dd,figure{margin:0}
   .strip{display:none}
   .bar{padding:8px max(var(--gut),env(safe-area-inset-left)) 8px max(var(--gut),env(safe-area-inset-right))}
   .bar__mark img{height:28px}
-  .bar{grid-template-columns:auto 1fr auto;gap:0 16px}
+  .bar{grid-template-columns:auto minmax(0,1fr) auto;gap:0 16px}
   .bar__links{grid-column:auto;grid-row:auto;justify-content:center;gap:clamp(8px,2.4vw,24px)}
   .bar__links a{padding:12px 4px}
   .bar__end .btn{white-space:nowrap;min-height:44px}
   .hero{align-items:center;text-align:left;min-height:calc(100svh - 61px);padding:12px max(var(--gut),env(safe-area-inset-right)) 16px max(var(--gut),env(safe-area-inset-left))}
-  .hero::before{background:linear-gradient(90deg,rgba(4,18,9,.82) 0%,rgba(4,18,9,.5) 34%,rgba(4,18,9,0) 60%)}
+  .hero::before{background:linear-gradient(90deg,color-mix(in srgb,var(--bg-2) 82%,transparent) 0%,color-mix(in srgb,var(--bg-2) 50%,transparent) 34%,transparent 60%)}
   .hero__text{max-width:44vw}
   .hero__title{font-size:clamp(26px,4.2vw,36px);max-width:none}
   .hero__lede{margin-top:10px;font-size:14px;line-height:1.55}
