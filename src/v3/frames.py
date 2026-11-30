@@ -26,7 +26,7 @@ def build(id_):
         bg = []
         mi = 0
         for i, f in enumerate(frames, 1):
-            im = Image.open(f).convert('RGB'); W, H = im.size
+            im = Image.open(f).convert('RGB'); im = im.crop((0, 8, im.width, im.height - 8)); W, H = im.size   # Veo clips carry black rows at top and bottom
             patch = im.crop((int(W * .01), int(H * .35), int(W * .04), int(H * .65))).resize((1, 1), Image.LANCZOS).getpixel((0, 0))
             bg.append('#%02x%02x%02x' % patch)
             d = im.resize((1280, round(1280 * H / W)), Image.LANCZOS); d.save(out / 'd' / f'{i:03d}.webp', quality=64, method=6)

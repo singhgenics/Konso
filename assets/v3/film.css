@@ -87,6 +87,7 @@ html{background:var(--film-cream)}
 .bar{transition:transform .38s cubic-bezier(.2,.7,.2,1),background-color .3s,border-color .3s}
 @media (max-width:820px){
   .strip{display:none}
+  .film__stage,.menu{box-shadow:none}
   .bar.is-tucked{transform:translateY(-100%)}
   .film{height:460vh}
   .opener{height:100svh}

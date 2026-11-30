@@ -97,7 +97,7 @@
     let k = 0; const run = () => {
       if (k >= order.length) return;
       const i = order[k++], img = new Image();
-      img.decoding = 'async'; img.src = `${f.d.dir}/${kind}/${String(i + 1).padStart(3, '0')}.webp`;
+      img.decoding = 'async'; img.src = `${f.d.dir}/${kind}/${String(i + 1).padStart(3, '0')}.webp?v=3`;
       const next = () => { arr[i] = img; const now = frameAt(f.p, dims(f, kind).B, N); if (Math.abs(i - now) < 9) { f.last = -1; draw(f); } run(); };
       (img.decode ? img.decode() : new Promise(r => img.onload = r)).then(next, () => run());
     };
