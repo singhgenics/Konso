@@ -160,7 +160,7 @@
       // 3. Toss: the wok zooms out from close up and the word glides up; on desktop the section holds while it happens
       const toss = gsap.timeline({ scrollTrigger: { trigger: '.poster', start: wide ? () => `top ${barH()}px` : 'top 80%', end: wide ? '+=70%' : 'bottom 40%',
         pin: wide, scrub: 0.6, anticipatePin: 1 } });
-      toss.fromTo('.poster__media', { scale: 1.32 }, { scale: 1, ease: 'none' }, 0)
+      toss.fromTo('.poster__media', { scale: 1.2 }, { scale: 1, ease: 'none' }, 0)
           .fromTo('.poster__word', { yPercent: 60 }, { yPercent: 0, ease: 'power2.out' }, 0)
           .fromTo('.poster__cap', { yPercent: 120, opacity: 0 }, { yPercent: 0, opacity: 1, ease: 'power2.out' }, 0.25);
       // 4. Bar: the pour moves gently inside its frame

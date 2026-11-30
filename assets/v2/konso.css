@@ -60,7 +60,7 @@ p,dl,dd,figure{margin:0}
 .orn{background-image:var(--orn-dark)}
 .strip .orn,.bar .orn,.poster .orn,.barsec .orn,.foot .orn{background-image:var(--orn)}
 .head{text-align:center;max-width:var(--max);margin:0 auto}
-.head h2{font-size:clamp(30px,3vw,44px)}
+.head h2{font-size:clamp(30px,3vw,44px);letter-spacing:-.015em}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;background:var(--btn);color:var(--btn-ink);border:1.5px solid var(--btn);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;border-radius:999px;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .16s var(--ease)} /* taste-skill-ignore: the brand kit's label style */
 .btn:hover{background:var(--chilli);border-color:var(--chilli);color:#fff}
 .strip .btn:hover,.bar .btn:hover,.barsec .btn:hover,.foot .btn:hover,.hero .btn:hover{background:#F0BE62;border-color:#F0BE62;color:var(--bg)}
@@ -74,8 +74,9 @@ p,dl,dd,figure{margin:0}
 /* Info strip and header */
 .strip{display:flex;justify-content:space-between;gap:24px;padding:8px var(--gut);background:var(--bg-2);font-size:12px;color:var(--muted);letter-spacing:.04em;border-bottom:1px solid rgba(216,157,60,.14)}
 .strip p:first-child{display:flex;gap:28px}
-.bar{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:14px var(--gut);background:var(--bg);border-bottom:1px solid transparent;transition:border-color .3s ease}
-.bar.is-solid{border-bottom-color:rgba(216,157,60,.16)}
+.bar{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:14px var(--gut);background:var(--bg);border-bottom:1px solid transparent;transition:border-color .3s ease,background-color .3s ease}
+/* once content scrolls under it, the bar becomes a translucent material (bright top edge, soft blur) */
+.bar.is-solid{border-bottom-color:rgba(216,157,60,.16);background:rgba(6,24,13,.9);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 1px 0 rgba(240,190,98,.08)}
 .bar__mark{display:flex;align-items:center;width:fit-content;min-height:44px}
 .bar__mark img{height:34px;width:auto}
 .bar__links{display:flex;justify-content:center;gap:clamp(12px,2.6vw,40px);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase} /* taste-skill-ignore: the brand kit's label style */
@@ -101,13 +102,13 @@ p,dl,dd,figure{margin:0}
 .hero{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;background:var(--bg);min-height:max(560px,calc(100svh - 110px));padding:clamp(40px,7vh,80px) max(var(--gut),calc((100vw - 1440px) / 2))}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(4,18,9,.82) 0%,rgba(4,18,9,.5) 30%,rgba(4,18,9,0) 56%)} /* a scrim so the words read on the film */
 .hero__text{position:relative;z-index:2;max-width:min(40vw,560px)}
-.hero__title{font-size:clamp(38px,4.4vw,68px);line-height:1.04;max-width:7.6em} /* three short lines, clear of the dumpling */
+.hero__title{font-size:clamp(38px,4.4vw,68px);line-height:1.04;letter-spacing:-.02em;max-width:7.6em} /* three short lines, clear of the dumpling */
 .hero__title .foil{background:none;-webkit-text-fill-color:var(--gold-hi);color:var(--gold-hi);padding:0;margin:0}
 .hero__lede{margin-top:22px;max-width:26em;color:var(--ink);font-size:17px}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero__pic{position:absolute;inset:0;z-index:0}
 .hero__media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--bg);
-  transform:scale(1.03);transition:transform 1.6s var(--ease)}
+  transform:scale(1.03);transition:transform 1.2s var(--ease)}
 .hero .seal{left:auto;right:max(var(--gut),calc((100vw - 1440px) / 2));bottom:clamp(24px,7%,64px);z-index:2}
 .seal{position:absolute;left:-4%;bottom:7%;z-index:2;width:clamp(96px,9vw,128px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--chilli);color:#FBEFD8;box-shadow:inset 0 0 0 4px var(--chilli),inset 0 0 0 5.5px rgba(251,239,216,.75);transform:rotate(-9deg);font-family:var(--display);line-height:1.05}
 .seal span{font-size:clamp(12px,1.05vw,14px);letter-spacing:.14em;text-transform:uppercase}
@@ -141,12 +142,13 @@ p,dl,dd,figure{margin:0}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);max-width:var(--max);margin:clamp(32px,5vh,52px) auto 0}
 .card{background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:22px;padding:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease),border-color .2s ease}
 @media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-6px);border-color:var(--accent)}}
+.card:active{transform:scale(.985);transition-duration:.12s}
 .card__pic{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:999px 999px 14px 14px;background:var(--bg)}
 .card__pic img,.card__pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card__pic video{opacity:0;transition:opacity .9s var(--ease)}
 .card.is-live .card__pic video{opacity:1}
 .card__body{display:flex;flex-direction:column;gap:8px;padding:16px 10px 12px;flex:1}
-.card h3{font-size:21px;color:var(--ink)}
+.card h3{font-size:21px;letter-spacing:0;color:var(--ink)}
 .card__body p{font-size:13.5px;line-height:1.6;color:var(--muted)}
 .card__body .card__price{margin-top:auto;padding-top:6px;font-size:15px;font-weight:600;color:var(--chilli);letter-spacing:.02em}
 
@@ -155,7 +157,7 @@ p,dl,dd,figure{margin:0}
 .poster__media{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;}
 .poster::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(4,18,9,.72),rgba(4,18,9,0) 62%);pointer-events:none}
 .poster__text{max-width:min(38%,460px);position:relative;z-index:1}
-.poster__word{font-size:clamp(56px,6.6vw,96px);line-height:.95}
+.poster__word{font-size:clamp(56px,6.6vw,96px);line-height:.95;letter-spacing:-.025em}
 .poster__cap{margin-top:14px;font-size:16px;color:var(--ink)}
 
 /* The menu: iFoods-style two-column list */
@@ -202,7 +204,7 @@ p,dl,dd,figure{margin:0}
 /* Phones fold each menu section into a tap row so Bar and Visit are not 4,000px away (JS adds the button) */
 .msec__toggle{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;color:inherit;text-align:left}
 .msec__toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.msec__chev{flex:none;width:12px;height:12px;color:var(--accent);transition:transform .25s var(--ease)}
+.msec__chev{flex:none;width:12px;height:12px;color:var(--accent);transition:transform .2s var(--ease)}
 .msec__toggle[aria-expanded=true] .msec__chev{transform:rotate(180deg)}
 
 /* The bar */
@@ -353,3 +355,12 @@ main [id]{scroll-margin-top:76px}
 .find h2,.barsec__text h2{margin-bottom:0}
 .barsec__text .orn,.find .orn{margin-bottom:4px}
 .hero__title{margin-top:0}
+
+/* translucent surfaces fall back to solid when the visitor asks for less transparency or more contrast */
+@media (prefers-reduced-transparency:reduce){
+  .bar.is-solid{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-contrast:more){
+  .bar.is-solid{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:var(--gold)}
+  .card{border-color:var(--ink)}
+}
