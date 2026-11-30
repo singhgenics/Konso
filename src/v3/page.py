@@ -45,6 +45,8 @@ def film(d, k, total):
   <section class="film" id="{d['id']}" data-film="{d['id']}" aria-labelledby="{d['id']}-t">
     <div class="film__stage">
       <canvas aria-hidden="true"></canvas>
+      <video class="film__vid" muted playsinline preload="none" data-src="assets/v3/film/{d['id']}/m-a.mp4?v=1" poster="assets/v3/film/{d['id']}/m/001.webp?v=3" aria-hidden="true"></video>
+      <video class="film__vid" muted playsinline preload="none" data-src="assets/v3/film/{d['id']}/m-b.mp4?v=1" aria-hidden="true"></video>
       <div class="film__shade" aria-hidden="true"></div>
       <div class="film__copy">
         <div class="beat{dark}"><span class="num">{k:02d} / {total:02d}</span><p class="eyebrow">{d['dish']}</p><h2 id="{d['id']}-t" aria-label="{d['hero']}">{words(d['hero'])}</h2><p>{d['line']}</p></div>
