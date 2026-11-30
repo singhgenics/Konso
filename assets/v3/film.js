@@ -12,7 +12,7 @@
   /* Smooth wheel on desktop only */
   let lenis = null;
   if (!reduce && fine && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.075, smoothWheel: true, wheelMultiplier: 0.9 });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
   }
   const goTo = el => lenis ? lenis.scrollTo(el, { offset: el.classList.contains('film') ? 0 : -barH() })
@@ -59,7 +59,8 @@
   /* ---------- the films ---------- */
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ramp = (p, a, b) => clamp((p - a) / (b - a));
-  const ease = t => (1 - Math.cos(Math.PI * t)) / 2;            // sine in-out: gentle start and stop, low peak speed
+  /* gentle start and stop, then a steady pace (peak speed only 1.18x the average, so no rush in the middle) */
+  const ease = t => { const r = .16, v = 1 / (1 - r); if (t < r) return v * t * t / (2 * r); if (t > 1 - r) { const u = 1 - t; return 1 - v * u * u / (2 * r); } return v * (t - r / 2); };
   const outCubic = t => 1 - Math.pow(1 - t, 3);
   /* where each part of the scroll goes: hero hold, burst, label hold, landing, plated hold */
   const T = { b0: .06, b1: .40, l1: .62, p1: .90 };
@@ -181,7 +182,7 @@
     films.forEach(f => { f.vmode = false; f.vids.forEach(v => { v.pause(); v.style.display = 'none'; }); f.cv.style.display = ''; f.last = -1; });
     measure();
   };
-  const seekTo = (f, v, t) => { if (v.readyState < 1) return; if (!v.paused) v.pause(); if (v.seeking) return; try { v.fastSeek && Math.abs(v.currentTime - t) > 1 ? v.fastSeek(t) : (v.currentTime = t); } catch (e) {} };
+  const seekTo = (f, v, t) => { if (v.readyState < 1) return; if (!v.paused) v.pause(); if (v.seeking) return; try { v.fastSeek ? v.fastSeek(t) : (v.currentTime = t); } catch (e) {} /* every frame is a keyframe, so fastSeek lands exactly */ };
   const scrub = f => {
     const fi = frameAt(f.p, f.d.b, f.d.n), k = fi <= f.d.b ? 0 : 1, t = k ? (fi - f.d.b) / FPS : fi / FPS;
     const v = f.vids[k];
@@ -259,7 +260,7 @@
   };
   /* the picture eases toward the scroll position (touch flicks and keyboard jumps glide instead of snapping) */
   let gliding = false, tPrev = 0;
-  const RATE = lenis ? 22 : 12;    // Lenis already smooths the wheel, so follow it closely
+  const RATE = lenis ? 9 : 7.5;    // softer follow: the film floats after the scroll and settles, instead of tracking every jitter
   const step = now => {
     const dt = Math.min(64, now - (tPrev || now)); tPrev = now;
     const k = 1 - Math.exp(-dt / 1000 * RATE);
