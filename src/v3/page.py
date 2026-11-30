@@ -27,7 +27,7 @@ DISHES = [
  dict(id='wings', dish='K-Pop Wings', hero='Glass-crisp.', line='Six wings fried twice in a potato-starch crust, brushed with soy-garlic or gochujang.',
       burst='Fried twice. Glazed once.', tags=[('Gochujang glaze', .60, .24, 'l'), ('Garlic', .55, .57, 'l'), ('Glass-crisp wing', .66, .80, 'l'), ('Chilli flakes', .83, .15, 'r'), ('Sesame', .86, .29, 'r'), ('Spring onion', .885, .54, 'r')], plate='Six to a plate.', pline='Soy-garlic or gochujang. Your call.'),
  dict(id='kokum', dish='Kokum Feni Sour', hero='Goa in a glass.', line='Cashew feni shaken hard with kokum and lime under a silky pink foam.',
-      burst='Shaken, not shy.', tags=[('Silky foam', .67, .20, 'l'), ('Dried kokum', .62, .37, 'l'), ('Lime', .82, .32, 'r'), ('Cashew apple', .72, .41, 'r'), ('Kokum & feni', .82, .60, 'r')], plate='Happy hour, noon to six.', pline='Kokum, feni and soju at the bar.'),
+      burst='Shaken, not shy.', tags=[('Silky foam', .67, .20, 'l'), ('Dried kokum', .62, .37, 'l'), ('Lime', .82, .32, 'r'), ('Cashew apple', .72, .41, 'r'), ('Kokum & feni', .82, .60, 'r')], plate='Happy hour, noon to six.', pline='Kocktails, shaken till they giggle.'),
  dict(id='noodles', dish='Honey, I Shrunk the Noodles', hero='Save room.', line='Flat noodles fried crisp, tossed in hot honey and sesame, crowned with vanilla ice cream.',
       burst='Hot, sticky, cold.', tags=[('Crisp noodles', .55, .15, 'l'), ('Hot honey', .53, .40, 'l'), ('Sesame', .48, .55, 'l'), ('Chilli flakes', .92, .29, 'r'), ('Vanilla ice cream', .86, .50, 'r')], plate='Your table is waiting.', pline='Opening soon in Cavelossim, South Goa.', last=True),
 ]
