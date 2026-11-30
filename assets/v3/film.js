@@ -83,11 +83,12 @@
     el.style.zIndex = k + 2;
     const f = { el, d, stage: el.querySelector('.film__stage'), cv: el.querySelector('canvas'), shade: el.querySelector('.film__shade'),
       beats: [...el.querySelectorAll('.beat')].map(b => ({ el: b, words: [...b.querySelectorAll('.w > span')], rest: [...b.querySelectorAll(':scope > :not(h2):not(h3)')] })),
-      vids: [...el.querySelectorAll('.film__vid')], state: '', u: 0, pv: 0,
+      vids: [...el.querySelectorAll('.film__vid')], k: -1, want: null,
       tags: [...el.querySelectorAll('.tag')], imgs: { d: [], m: [] }, top: 0, h: 0, ov: 0, p: 0, pt: 0, c: 0, last: -1, lastKey: '', loading: { d: false, m: false } };
     f.ctx = f.cv.getContext('2d', { alpha: false });
     return f;
   }).filter(Boolean);
+  window.KONSO_FILMS = films;   // for testing
   const dims = (f, kind) => kind === 'm' ? { N: f.d.nm || f.d.n, B: f.d.bm || f.d.b, step: f.d.nm ? 2 : 1 } : { N: f.d.n, B: f.d.b, step: 1 };
 
   const load = (f, kind) => {
@@ -123,7 +124,7 @@
   };
   const textBottom = f => f.tb || 300;
   const draw = f => {
-    if (f.vmode) { drawText(f, f.pv); return; }
+    if (f.vmode) { scrub(f); return; }
     const p = f.p, kind = phone ? 'm' : 'd', { N, B, step } = dims(f, kind), arr = f.imgs[kind];
     const fi = frameAt(p, B, N), q = Math.round(fi * 32) / 32, nb = around(arr, fi, N);
     const bg = f.d.bg[Math.min(f.d.bg.length - 1, Math.round(fi * step))] || f.d.bg[0];
@@ -161,54 +162,36 @@
       });
     }
   };
-  /* ---------- phones: each scene plays two short clips (burst, landing) when you reach them ----------
-     Light on memory and data; the words and labels follow the clip. If the phone refuses autoplay
-     (Low Power Mode), every scene falls back to the frame sequence. */
+  /* ---------- phones: the scroll scrubs two light clips (burst, landing) instead of hundreds of frames ----------
+     Every frame of these clips is a keyframe, so seeking is instant; nothing has to autoplay (Low Power Mode is fine),
+     and memory stays low. If a clip cannot load, that scene falls back to the frame sequence. */
   let useVideo = true;
   const FPS = 24;
-  const PT = { burst: .14, plate: .58 };            // where on the scroll each clip starts
   const vidReady = (f, on) => f.vids.forEach(v => {
-    if (on && !v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'auto'; v.load(); }
-    else if (!on && v.getAttribute('src')) { v.pause(); v.removeAttribute('src'); v.load(); f.state = ''; }
+    if (on && !v.getAttribute('src')) {
+      v.src = v.dataset.src; v.preload = 'auto'; v.load();
+      const pr = v.play(); if (pr && pr.then) pr.then(() => v.pause(), () => {});          // nudges iOS to buffer it
+      v.addEventListener('seeked', () => { if (f.want != null && Math.abs(v.currentTime - f.want) > .03 && v === f.vids[f.k]) seekTo(f, v, f.want); }, { passive: true });
+      v.addEventListener('loadeddata', () => { f.last = -1; draw(f); }, { passive: true });
+      v.addEventListener('error', () => fallback(), { once: true });
+    } else if (!on && v.getAttribute('src')) { v.pause(); v.removeAttribute('src'); v.load(); }
   });
-  const show = (f, k) => f.vids.forEach((v, i) => { v.style.visibility = i === k ? 'visible' : 'hidden'; });
-  const seekEnd = v => { const go = () => { try { v.currentTime = Math.max(0, (v.duration || 6) - .05); } catch (e) {} }; v.readyState >= 1 ? go() : v.addEventListener('loadedmetadata', go, { once: true }); };
   const fallback = () => {
     if (!useVideo) return; useVideo = false;
     films.forEach(f => { f.vmode = false; f.vids.forEach(v => { v.pause(); v.style.display = 'none'; }); f.cv.style.display = ''; f.last = -1; });
     measure();
   };
-  const playFrom0 = (f, k) => {
+  const seekTo = (f, v, t) => { if (v.readyState < 1) return; if (!v.paused) v.pause(); if (v.seeking) return; try { v.fastSeek && Math.abs(v.currentTime - t) > 1 ? v.fastSeek(t) : (v.currentTime = t); } catch (e) {} };
+  const scrub = f => {
+    const fi = frameAt(f.p, f.d.b, f.d.n), k = fi <= f.d.b ? 0 : 1, t = k ? (fi - f.d.b) / FPS : fi / FPS;
     const v = f.vids[k];
-    try { v.currentTime = 0; } catch (e) {}
-    const pr = v.play(); if (pr && pr.catch) pr.catch(err => { if (err && err.name === 'NotAllowedError') fallback(); else { seekEnd(v); } });
-    loopUI();
-  };
-  const phoneScene = f => {
-    const p = f.pt, want = p < PT.burst ? 'hero' : p < PT.plate ? 'burst' : 'plate';
-    if (want === f.state) return;
-    const from = f.state; f.state = want;
-    const [A, B] = f.vids;
-    if (want === 'hero') { show(f, 0); A.pause(); try { A.currentTime = 0; } catch (e) {} }
-    else if (want === 'burst') { show(f, 0); B.pause(); if (from === 'hero' || from === '') { from === '' && p > PT.burst + .1 ? seekEnd(A) : playFrom0(f, 0); } else { A.pause(); seekEnd(A); } }
-    else { if (from === 'burst' || from === 'hero') { show(f, 1); playFrom0(f, 1); } else { show(f, 1); seekEnd(B); } }
-    loopUI();
-  };
-  /* while a clip plays, the stage colour, the words and the labels follow it */
-  const vprog = v => v.duration ? clamp(v.currentTime / v.duration) : 0;
-  const syncUI = f => {
-    const [A, B] = f.vids; let pv, fi;
-    if (f.state === 'plate') { const u = vprog(B); pv = .60 + u * .31; fi = f.d.b + Math.round(B.currentTime * FPS); }
-    else if (f.state === 'burst') { const u = vprog(A); pv = .09 + u * .35; fi = Math.round(A.currentTime * FPS); }
-    else { pv = 0; fi = 0; }
-    f.pv = pv;
-    const bg = f.d.bg[clamp(fi, 0, f.d.bg.length - 1)] || f.d.bg[0];
+    if (f.k !== k) { f.k = k; f.vids.forEach((x, i) => { x.style.visibility = i === k ? 'visible' : 'hidden'; }); }
+    f.want = Math.min(t, (v.duration || 6) - .02);
+    if (Math.abs(v.currentTime - f.want) > .02) seekTo(f, v, f.want);
+    const bg = f.d.bg[Math.min(f.d.bg.length - 1, Math.round(fi))] || f.d.bg[0];
     if (f.bgNow !== bg) { f.stage.style.backgroundColor = bg; f.bgNow = bg; }
-    drawText(f, pv);
-    return !A.paused || !B.paused;
+    drawText(f, f.p);
   };
-  let uiLoop = false;
-  function loopUI() { if (uiLoop) return; uiLoop = true; const run = () => { let busy = false; films.forEach(f => { if (f.vmode && f.state) busy = syncUI(f) || busy; }); if (busy) requestAnimationFrame(run); else uiLoop = false; }; requestAnimationFrame(run); }
   const placeVids = f => {
     const g = geo(f, f.d.mw, f.d.mh);
     f.vids.forEach(v => { v.style.left = g.ox + 'px'; v.style.top = g.oy + 'px'; v.style.width = f.d.mw * g.s + 'px'; v.style.height = f.d.mh * g.s + 'px'; });
@@ -258,7 +241,7 @@
         vidReady(f, y > f.top - H * 2.5 && y < f.top + f.h + f.ov + H * 1.5);
         f.pt = clamp((y - f.top) / f.h);
         const c = f.ov ? clamp((y - f.top - f.h) / f.ov) : 0; if (c !== f.c) { f.c = c; cover(f); }
-        if (near || force) { phoneScene(f); if (force) syncUI(f); }
+        if (force) { f.p = f.pt; scrub(f); } else if (near && f.pt !== f.p) glide();
         return;
       }
       if (near) load(f, phone ? 'm' : 'd');
