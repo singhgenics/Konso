@@ -39,10 +39,11 @@ def words(t):
 def film(d, k, total):
     tags = ''.join(f'<span class="tag" data-x="{x}" data-y="{y}" data-side="{s}">{html.escape(t)}</span>' for t, x, y, s in d['tags'])
     dark = '' if d.get('cream') else ' on-dark'
+    last = ' film--last' if d.get('last') else ''
     cta = ('<div class="cta"><a class="btn" href="#menu">See the menu</a><a class="btn btn--line" href="#find">Find us</a></div>' if d.get('last')
            else '<div class="cta"><a class="btn btn--line" href="#menu">On the menu</a></div>')
     return f'''
-  <section class="film" id="{d['id']}" data-film="{d['id']}" aria-labelledby="{d['id']}-t">
+  <section class="film{last}" id="{d['id']}" data-film="{d['id']}" aria-labelledby="{d['id']}-t">
     <div class="film__stage">
       <canvas aria-hidden="true"></canvas>
       <video class="film__vid" muted playsinline preload="none" data-src="assets/v3/film/{d['id']}/s-a.mp4?v=1" poster="assets/v3/film/{d['id']}/m/001.webp?v=3" aria-hidden="true"></video>

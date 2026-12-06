@@ -9,14 +9,28 @@
   const bar = document.querySelector('.bar');
   const barH = () => bar ? bar.offsetHeight : 0;
 
-  /* Smooth wheel on desktop only */
-  let lenis = null;
+  /* Smooth wheel on desktop only (idle when scroll settles so CPU rests) */
+  let lenis = null, lenisRaf = 0, lenisUntil = 0;
+  const runLenis = t => {
+    lenis.raf(t);
+    const moving = lenis.isScrolling || Math.abs(lenis.targetScroll - lenis.animatedScroll) >= 0.05 || performance.now() < lenisUntil;
+    if (moving) lenisRaf = requestAnimationFrame(runLenis); else lenisRaf = 0;
+  };
+  const wakeLenis = (ms = 350) => {
+    if (!lenis) return;
+    lenisUntil = Math.max(lenisUntil, performance.now() + ms);
+    if (!lenisRaf) lenisRaf = requestAnimationFrame(runLenis);
+  };
   if (!reduce && fine && window.Lenis) {
     lenis = new Lenis({ lerp: 0.075, smoothWheel: true, wheelMultiplier: 0.9 });
-    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+    addEventListener('wheel', () => wakeLenis(400), { passive: true });
+    addEventListener('keydown', () => wakeLenis(400), { passive: true });
+    wakeLenis(100);
   }
-  const goTo = el => lenis ? lenis.scrollTo(el, { offset: el.classList.contains('film') ? 0 : -barH() })
-    : window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - (el.classList.contains('film') ? 0 : barH()), behavior: reduce ? 'auto' : 'smooth' });
+  const goTo = el => {
+    if (lenis) { wakeLenis(1200); lenis.scrollTo(el, { offset: el.classList.contains('film') ? 0 : -barH() }); }
+    else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - (el.classList.contains('film') ? 0 : barH()), behavior: reduce ? 'auto' : 'smooth' });
+  };
 
   /* Menu tabs */
   const tabs = [...document.querySelectorAll('.mtab')];
@@ -26,7 +40,7 @@
   /* In-page links */
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href');
-    if (id === '#top') { e.preventDefault(); lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
+    if (id === '#top') { e.preventDefault(); if (lenis) { wakeLenis(1200); lenis.scrollTo(0); } else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
     const el = id.length > 1 && document.querySelector(id); if (!el) return;
     e.preventDefault();
     if (a.dataset.tab) { const t = document.getElementById('mt-' + a.dataset.tab); if (t) select(t); }
@@ -123,6 +137,36 @@
     if (phone) { const s = W / iw * 1.08, h = ih * s; return { s, ox: (W - iw * s) / 2, oy: Math.min(H - h - 24, Math.max(textBottom(f) + 16, (H - h) / 2 + 70)) }; }
     const s = Math.min(W / iw, H / ih); return { s, ox: W - iw * s, oy: (H - ih * s) / 2 }; /* whole frame, right-aligned; the stage colour fills the rest */
   };
+  const rgbCache = new Map();
+  const hexRgb = hex => {
+    if (rgbCache.has(hex)) return rgbCache.get(hex);
+    const v = hex && hex[0] === '#' && hex.length === 7 ? `${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)}` : '242,231,208';
+    rgbCache.set(hex, v); return v;
+  };
+  const isDarkHex = hex => {
+    if (!hex || hex[0] !== '#' || hex.length !== 7) return false;
+    const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+    return (r * 299 + g * 587 + b * 114) < 128000;
+  };
+  let activeReel = -1;
+  const syncReel = () => {
+    if (!counter || activeReel < 0) return;
+    const cur = films[activeReel], kind = phone ? 'm' : 'd', { N, B, step } = dims(cur, kind);
+    const bg = cur.bgNow || cur.d.bg[Math.min(cur.d.bg.length - 1, Math.round(frameAt(cur.p, B, N) * step))] || cur.d.bg[0];
+    counter.classList.toggle('on-dark', isDarkHex(bg));
+  };
+  const featherEdges = (ctx, x, y, w, h, cw, ch, bg) => {
+    const rgb = hexRgb(bg), e = Math.round(Math.max(14, Math.min(w, h) * 0.05));
+    const paint = (x0, y0, x1, y1, rx, ry, rw, rh) => {
+      const gr = ctx.createLinearGradient(x0, y0, x1, y1);
+      gr.addColorStop(0, `rgba(${rgb},1)`); gr.addColorStop(1, `rgba(${rgb},0)`);
+      ctx.fillStyle = gr; ctx.fillRect(rx, ry, rw, rh);
+    };
+    if (y > 1) paint(0, y, 0, y + e, x, y - 1, w, e + 1);
+    if (y + h < ch - 1) paint(0, y + h, 0, y + h - e, x, y + h - e, w, e + 1);
+    if (x > 1) paint(x, 0, x + e, 0, x - 1, y, e + 1, h);
+    if (x + w < cw - 1) paint(x + w, 0, x + w - e, 0, x + w - e, y, e + 1, h);
+  };
   const textBottom = f => f.tb || 300;
   const draw = f => {
     if (f.vmode) { scrub(f); return; }
@@ -135,8 +179,9 @@
       ctx.globalAlpha = 1; ctx.fillStyle = bg; ctx.fillRect(0, 0, f.cv.width, f.cv.height);
       ctx.drawImage(nb.a, x, y, w, h);
       if (nb.b && nb.t > .02) { ctx.globalAlpha = nb.t; ctx.drawImage(nb.b, x, y, w, h); ctx.globalAlpha = 1; }   // sub-frame blend
+      featherEdges(ctx, x, y, w, h, f.cv.width, f.cv.height, bg);
       f.last = q; f.lastKey = kind + W + H + nb.key;
-      if (f.bgNow !== bg) { f.stage.style.backgroundColor = bg; f.bgNow = bg; }
+      if (f.bgNow !== bg) { f.stage.style.backgroundColor = bg; f.bgNow = bg; syncReel(); }
     }
     drawText(f, p);
   };
@@ -185,12 +230,13 @@
   const seekTo = (f, v, t) => { if (v.readyState < 1) return; if (!v.paused) v.pause(); if (v.seeking) return; try { v.fastSeek ? v.fastSeek(t) : (v.currentTime = t); } catch (e) {} /* every frame is a keyframe, so fastSeek lands exactly */ };
   const scrub = f => {
     const fi = frameAt(f.p, f.d.b, f.d.n), k = fi <= f.d.b ? 0 : 1, t = k ? (fi - f.d.b) / FPS : fi / FPS;
-    const v = f.vids[k];
-    if (f.k !== k) { f.k = k; f.vids.forEach((x, i) => { x.style.visibility = i === k ? 'visible' : 'hidden'; }); }
+    const v = f.vids[k], showK = (k === 1 && v.readyState < 2 && f.vids[0].readyState >= 2) ? 0 : k;
+    if (f.k !== showK) { f.k = showK; f.vids.forEach((x, i) => { x.style.visibility = i === showK ? 'visible' : 'hidden'; }); }
     f.want = Math.min(t, (v.duration || 6) - .02);
     if (Math.abs(v.currentTime - f.want) > .02) seekTo(f, v, f.want);
-    const bg = f.d.bg[Math.min(f.d.bg.length - 1, Math.round(fi))] || f.d.bg[0];
-    if (f.bgNow !== bg) { f.stage.style.backgroundColor = bg; f.bgNow = bg; }
+    const vis = f.vids[showK], dispFi = vis.readyState >= 2 ? (showK ? f.d.b + vis.currentTime * FPS : vis.currentTime * FPS) : 0;
+    const bg = f.d.bg[Math.min(f.d.bg.length - 1, Math.max(0, Math.round(dispFi)))] || f.d.bg[0];
+    if (f.bgNow !== bg) { f.stage.style.backgroundColor = bg; f.bgNow = bg; syncReel(); }
     drawText(f, f.p);
   };
   const placeVids = f => {
@@ -253,9 +299,13 @@
       if (force) { f.p = f.pt; draw(f); } else if (f.pt !== f.p || f.last < 0) glide();
     });
     if (counter) {
-      const k = films.findIndex(f => y >= f.top - H * .5 && y < f.top + f.h + f.ov * .5);
-      counter.classList.toggle('is-on', k >= 0);
-      if (k >= 0) { counter.querySelector('b').textContent = String(k + 1).padStart(2, '0'); counter.style.setProperty('--p', clamp((y - films[k].top) / films[k].h)); }
+      activeReel = films.findIndex(f => y >= f.top - H * .5 && y < f.top + f.h + f.ov * .5);
+      counter.classList.toggle('is-on', activeReel >= 0);
+      if (activeReel >= 0) {
+        syncReel();
+        counter.querySelector('b').textContent = String(activeReel + 1).padStart(2, '0');
+        counter.style.setProperty('--p', clamp((y - films[activeReel].top) / films[activeReel].h));
+      }
     }
   };
   /* the picture eases toward the scroll position (touch flicks and keyboard jumps glide instead of snapping) */
