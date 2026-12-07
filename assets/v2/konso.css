@@ -382,3 +382,14 @@ main [id]{scroll-margin-top:76px}
   .bar.is-solid{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:var(--gold)}
   .card{border-color:var(--ink)}
 }
+
+/* menu categories fold on every screen (the phone rules above are repeated here for wide screens) */
+.msec.is-fold{margin-top:0;border-top:1px solid var(--rule)}
+.msec.is-fold:last-child{border-bottom:1px solid var(--rule)}
+.msec.is-fold .msec__head{text-align:left}
+.msec.is-fold .msec__head h3{font-size:clamp(22px,2vw,28px)}
+.msec.is-fold .msec__toggle{min-height:64px}
+.msec.is-fold .msec__toggle:hover{color:var(--accent)}
+.msec.is-fold .msec__sub{margin:-8px 0 12px}
+.msec.is-fold .mlist{margin-top:0}
+.msec.is-fold .mlist:not([hidden]){padding-bottom:20px}

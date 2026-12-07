@@ -47,18 +47,18 @@
     goTo(el); history.replaceState(null, '', id);
   }));
 
-  /* Phones: menu sections fold into tap rows */
+  /* Menu sections fold into tap rows on every screen, all closed to start */
   const CHEV = '<svg class="msec__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const setFold = on => document.querySelectorAll('.mpanel').forEach(panel => panel.querySelectorAll('.msec').forEach((sec, i) => {
     const h = sec.querySelector('.msec__head h3'), list = sec.querySelector('.mlist'); if (!h || !list) return;
     if (on && !sec.classList.contains('is-fold')) {
       sec.classList.add('is-fold'); const label = h.textContent, id = (h.id || 'sec' + i) + '-list'; list.id = id;
       h.innerHTML = '<button type="button" class="msec__toggle" aria-controls="' + id + '"><span></span>' + CHEV + '</button>'; h.querySelector('span').textContent = label;
-      const t = h.firstChild, open = i === 0; t.setAttribute('aria-expanded', open); list.hidden = !open;
+      const t = h.firstChild, open = false; t.setAttribute('aria-expanded', open); list.hidden = !open;
       t.addEventListener('click', () => { const x = t.getAttribute('aria-expanded') !== 'true'; t.setAttribute('aria-expanded', x); list.hidden = !x; measure(); });
     } else if (!on && sec.classList.contains('is-fold')) { sec.classList.remove('is-fold'); h.textContent = h.querySelector('span').textContent; list.hidden = false; }
   }));
-  setFold(phoneQ.matches);
+  setFold(true);
 
   /* Opening loop: plays only while on screen */
   const opener = document.querySelector('.opener'), ov = opener && opener.querySelector('video');
@@ -328,7 +328,7 @@
   addEventListener('scroll', onScroll, { passive: true });
   if (lenis) lenis.on('scroll', onScroll);
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(measure, 120); });
-  phoneQ.addEventListener('change', () => { setFold(phoneQ.matches); measure(); });
+  phoneQ.addEventListener('change', () => { measure(); });
   addEventListener('load', measure); measure();
   if (document.fonts) document.fonts.ready.then(measure);
 
