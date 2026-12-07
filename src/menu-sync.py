@@ -202,12 +202,8 @@ def home_panel(pid, ids, first):
             + ''.join(home_sec(by[i]) for i in ids) + '</div>')
 home = open(HOME, encoding='utf-8').read()
 A, B = '<!-- menu:start (written by src/menu-sync.py) -->', '<!-- menu:end -->'
-if A in home and B in home:
-    block = (f'{A}\n<div class="mtabs" role="tablist" aria-label="Menu">'
-             '<button class="mtab" role="tab" id="mt-food" aria-controls="mp-food" aria-selected="true" type="button">Food</button>'
-             '<button class="mtab" role="tab" id="mt-drinks" aria-controls="mp-drinks" aria-selected="false" tabindex="-1" type="button">Drinks</button></div>\n'
-             f'{home_panel("food", FOOD, True)}\n{home_panel("drinks", DRINKS, False)}\n{B}')
-    home = home[:home.index(A)] + block + home[home.index(B) + len(B):]
+# the inline home-page menu was removed (the menu is its own page, menu.html); only the prices shown elsewhere on the home page are still filled in here
+if True:
     # prices shown elsewhere on the page (signature cards, bar glasses) follow the menu: data-dish="<name on the menu>"
     PRICE = {}
     for s in SECS:
