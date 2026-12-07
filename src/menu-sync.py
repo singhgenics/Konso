@@ -96,6 +96,22 @@ def photo(d):
 CHILLI = '<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M7.5 1.2c.3 1-.1 1.8-.9 2.3 2.4.6 3.6 2.6 3.2 5.4-.5 3.3-3.3 6.1-7.6 6.5-.7.1-1-.6-.4-1 2.5-1.6 3.4-3.9 3.2-6.2-.1-1.6.6-3.2 2-4.1-.4-.6-.4-1.4.1-2 .2-.4.4-.6.4-.9z"/></svg>'
 DIET = {'v': ('diet-veg', 'Vegetarian'), 'nv': ('diet-nonveg', 'Non-vegetarian'), 'vn': ('diet-both', 'Veg or non-veg')}
 E = lambda s: html.escape(s, quote=True)
+
+# ---- "Place order": every food dish that is on the revolving table menu gets a button into it (Garden/web/menu/table, ?add=<id>).
+#      Dishes with a choice (protein, flavour) open on their option buttons instead, so the guest picks first.
+TABLE_URL = 'https://singhgenics.github.io/Garden/menu/table/'
+_t = open(os.path.join(ROOT, '..', 'Garden', 'web', 'menu', 'table', 'index.html'), encoding='utf-8').read()
+_n = lambda x: re.sub(r'[^a-z0-9]', '', x.lower().replace('&', 'and'))
+ORDER = {}
+for _c in re.split(r"(?=\{id:')", _t):
+    _m = re.match(r"\{id:'(\w+)'(?:,tag:'[^']*')?(?:,img:'\w+')?,a:'([^']*)',b:'([^']*)'", _c)
+    if _m: ORDER[_n(_m.group(2) + ' ' + _m.group(3))] = (_m.group(1), 'vars:' in _c[:_c.find("\n {id:", 5) if "\n {id:" in _c[5:] else len(_c)] or _m.group(1) == 'wings')
+def order_btn(name):
+    k = ORDER.get(_n(name.split(' · ')[0]))
+    if not k: return ''
+    i, opts = k
+    href = f'{TABLE_URL}?dish={i}&view=detail' if opts else f'{TABLE_URL}?add={i}'
+    return f'<a class="dish-order" href="{href}" data-order>Place order<span aria-hidden="true"> →</span></a>'
 def marks(name):
     out = ''
     if name in VEG:
@@ -105,7 +121,7 @@ def marks(name):
     return out
 def dish(d):
     if d['kind'] == 'note':
-        return f'<li class="dish dish-note">\n<div class="dish-body">\n<h4 class="dish-name">{E(d["title"])}</h4>\n<p class="dish-what">{E(d["desc"])}</p>\n</div>\n</li>'
+        return f'<li class="dish dish-note">\n<div class="dish-body">\n<h4 class="dish-name">{E(d["title"])}</h4>\n<p class="dish-what">{E(d["desc"])}</p>\n{order_btn(d["title"])}</div>\n</li>'
     name = clean(d['name']); words = name.split(' ')
     head = (E(' '.join(words[:-1])) + ' ' if len(words) > 1 else '') + f'<span class="nw">{E(words[-1])}{marks(name)}</span>'
     if d.get('tag'): head += f' <span class="tag">{E("Goa" if d["tag"] == "Konkan touch" else d["tag"])}</span>'
@@ -120,7 +136,7 @@ def dish(d):
         opts = ''.join(f'<span>{E(m.group(1).strip())} <b>{E(m.group(2))}</b></span>' if (m := re.match(r'^(.*?)(\d[\d,]*(?: / \d[\d,]*)?)$', x.strip())) and m.group(1).strip() else f'<span><b>{E(x.strip())}</b></span>' for x in price.split(' · ')) if price else ''
         what = f'<p class="dish-what">{E(desc)}</p>' + (f'\n<p class="dish-opts">{opts}</p>' if opts else '')
     return (f'<li class="dish{" has-img" if img else ""}">\n{pic}<div class="dish-body">\n<h4 class="dish-name">{head}</h4>\n'
-            f'{what}{alh}\n</div>\n</li>')
+            f'{what}{alh}\n{order_btn(name)}</div>\n</li>')
 def section(s):
     sub = s['small'] + (f' · {s["lede"]}' if s['lede'] else '')
     # each category is a collapsed <details>: tap the heading to open it (assets/menu-accordion.js adds expand/collapse all and opens #links)

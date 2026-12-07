@@ -19,3 +19,5 @@
 .menu-all { display: flex; justify-content: flex-end; max-width: 880px; margin: 0 auto 10px; }
 .menu-all button { border: 0; background: none; cursor: pointer; padding: 10px 4px; font: 600 .75rem/1 var(--sans, Montserrat, sans-serif); letter-spacing: .16em; text-transform: uppercase; color: var(--k-green, #051C0A); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--k-gold, #D89D3C); }
 @media (prefers-reduced-motion: reduce) { .menu-sec[open] > .dish-list { animation: none; } .menu-sec-chev { transition: none; } }
+.dish-order { display: inline-flex; align-items: center; margin-top: 8px; padding: 9px 16px; min-height: 40px; border: 1.5px solid var(--k-green, #051C0A); border-radius: 999px; font: 700 .7rem/1 var(--sans, Montserrat, sans-serif); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: var(--k-green, #051C0A); background: transparent; transition: background .2s, color .2s; }
+.dish-order:hover, .dish-order:focus-visible { background: var(--k-green, #051C0A); color: var(--k-gold-hi, #F0BE62); }

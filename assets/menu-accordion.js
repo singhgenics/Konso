@@ -25,3 +25,9 @@
   tabs.forEach(function (t) { t.addEventListener('click', function () { setTimeout(sync, 0); }); }); sync();
   window.addEventListener('hashchange', openFromHash); openFromHash();
 })();
+/* A table QR code (menu.html?table=12) is passed on to the order links, so the ticket knows the table. */
+(function () {
+  var t = (new URLSearchParams(location.search).get('table') || '').replace(/[^\w-]/g, '').slice(0, 6);
+  if (!t) return;
+  document.querySelectorAll('a[data-order]').forEach(function (a) { a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + 'table=' + encodeURIComponent(t); });
+})();
