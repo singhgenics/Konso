@@ -1,0 +1,21 @@
+/* Menu categories as collapsed toggles: Dim Sum & Bao, From the Wok, Mains, Drinks... tap a heading to open it. */
+.menu-panel { columns: 1; max-width: 880px; margin-inline: auto; }
+.menu-sec { margin: 0; border-bottom: 1px solid rgba(5, 28, 10, .22); break-inside: auto; }
+.menu-sec:first-child, .menu-col:first-child > .menu-sec:first-child { border-top: 1px solid rgba(5, 28, 10, .22); }
+.menu-sec-head { display: flex; align-items: center; gap: 14px; padding: 20px 4px; margin: 0; border-bottom: 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.menu-sec-head::-webkit-details-marker { display: none; }
+.menu-sec-txt { flex: 1; min-width: 0; }
+.menu-sec-head h3 { margin: 0; }
+.menu-sec-head p { margin-top: 4px; font-size: .875rem; }
+.menu-sec:not([open]) .menu-sec-head p { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.menu-sec-n { font: 600 .75rem/1 var(--sans, Montserrat, sans-serif); letter-spacing: .08em; color: var(--k-green-2, #0B2A14); background: rgba(216, 157, 60, .28); border-radius: 999px; padding: 6px 10px; }
+.menu-sec-chev { width: 11px; height: 11px; border-right: 2px solid var(--k-gold-lo, #AA7A28); border-bottom: 2px solid var(--k-gold-lo, #AA7A28); transform: rotate(45deg) translate(-2px, -2px); transition: transform .3s ease; flex: none; margin-inline: 6px; }
+.menu-sec[open] .menu-sec-chev { transform: rotate(-135deg) translate(-2px, -2px); }
+@media (hover: hover) { .menu-sec-head:hover h3 { color: var(--k-gold-lo, #AA7A28); } }
+.menu-sec-head:focus-visible { outline: 2px solid var(--k-gold, #D89D3C); outline-offset: 2px; border-radius: 4px; }
+.menu-sec[open] > .menu-sec-head { border-bottom: 2px solid var(--k-green, #051C0A); margin-bottom: 4px; }
+.menu-sec[open] > .dish-list { animation: sec-in .3s ease backwards; padding-bottom: 18px; }
+@keyframes sec-in { from { opacity: 0; transform: translateY(-6px); } }
+.menu-all { display: flex; justify-content: flex-end; max-width: 880px; margin: 0 auto 10px; }
+.menu-all button { border: 0; background: none; cursor: pointer; padding: 10px 4px; font: 600 .75rem/1 var(--sans, Montserrat, sans-serif); letter-spacing: .16em; text-transform: uppercase; color: var(--k-green, #051C0A); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--k-gold, #D89D3C); }
+@media (prefers-reduced-motion: reduce) { .menu-sec[open] > .dish-list { animation: none; } .menu-sec-chev { transition: none; } }

@@ -123,8 +123,11 @@ def dish(d):
             f'{what}{alh}\n</div>\n</li>')
 def section(s):
     sub = s['small'] + (f' · {s["lede"]}' if s['lede'] else '')
-    return (f'<section class="menu-sec" id="{s["id"]}" aria-labelledby="h{s["id"][1:]}">\n<header class="menu-sec-head"><h3 id="h{s["id"][1:]}">{E(s["title"])}</h3><p>{E(sub)}</p></header>\n'
-            '<ul class="dish-list">' + '\n'.join(dish(d) for d in s['items']) + '</ul>\n</section>')
+    # each category is a collapsed <details>: tap the heading to open it (assets/menu-accordion.js adds expand/collapse all and opens #links)
+    n = len(s['items']) - sum(1 for d in s['items'] if d['kind'] == 'note')
+    return (f'<details class="menu-sec" id="{s["id"]}">\n<summary class="menu-sec-head"><span class="menu-sec-txt"><h3 id="h{s["id"][1:]}">{E(s["title"])}</h3><p>{E(sub)}</p></span>'
+            f'<span class="menu-sec-n">{n}</span><span class="menu-sec-chev" aria-hidden="true"></span></summary>\n'
+            '<ul class="dish-list">' + '\n'.join(dish(d) for d in s['items']) + '</ul>\n</details>')
 def panel(pid, ids):
     secs = [by[i] for i in ids]; total = sum(len(s['items']) for s in secs); col, n = [[], []], 0
     for s in secs: col[0 if n < total / 2 else 1].append(s); n += len(s['items'])
