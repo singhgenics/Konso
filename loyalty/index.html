@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06180D"><meta name="robots" content="noindex">
+<title>Konso loyalty card</title>
+<link rel="stylesheet" href="loyalty.css">
+</head><body>
+<main>
+  <div class="brand"><img src="konso-green.svg" alt="Konso"></div>
+
+  <section id="join">
+    <div class="eyebrow">Loyalty card</div>
+    <h1>Stamp your visits. Eat dessert free.</h1>
+    <p class="lead" id="offer">Get a stamp every time you visit. Collect 5 stamps and your next dessert is on us.</p>
+    <form id="f" novalidate>
+      <label for="name">Name</label>
+      <input id="name" type="text" autocomplete="name" maxlength="80" required>
+      <label for="phone">Phone</label>
+      <input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+91 …">
+      <label for="email">Email <span style="text-transform:none;letter-spacing:0;font-weight:400">(optional if you gave a phone)</span></label>
+      <input id="email" type="email" autocomplete="email" maxlength="120">
+      <label class="check"><input id="offers" type="checkbox" checked> Send me offers from Konso</label>
+      <button class="btn" id="go" type="submit">Get my card</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="mine" class="hide">
+    <div class="eyebrow" id="hello"></div>
+    <h1 id="mineTitle">Your Konso card</h1>
+    <div class="pass big" id="pass" style="margin-top:18px"></div>
+    <div class="status" id="msg"></div>
+    <button class="btn gold hide" id="wallet" type="button">Add to Google Wallet</button>
+    <p class="note">Show this QR code to our team when you visit. They scan it to add your stamp. Bookmark this page or take a screenshot to keep your card handy.</p>
+  </section>
+</main>
+<script src="vendor/qrcode.js"></script>
+<script src="loyalty.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const KEY = "konso-loyalty-code";
+
+function show(card) {
+  $("join").classList.add("hide"); $("mine").classList.remove("hide");
+  $("hello").textContent = "Hi " + card.name.split(" ")[0];
+  renderCard($("pass"), card);
+  const left = card.needed - card.stamps;
+  $("msg").className = "status " + (card.rewardDue ? "ok" : "");
+  $("msg").textContent = card.rewardDue
+    ? "Your " + card.reward.toLowerCase() + " is ready. Show this card to claim it."
+    : card.stamps === 0
+      ? "Your card is ready. Your first stamp comes with your next order."
+      : left + (left === 1 ? " stamp" : " stamps") + " to go for your " + card.reward.toLowerCase() + ".";
+  localStorage.setItem(KEY, card.code);
+  history.replaceState(null, "", "?c=" + card.code);
+}
+
+async function load() {
+  try { const c = await api("config"); $("offer").textContent = "Get a stamp every time you visit. Collect " + c.stamps_needed + " stamps and your " + (c.reward_text.toLowerCase().startsWith("free ") ? "next " + c.reward_text.slice(5) + " is on us" : c.reward_text.toLowerCase() + " is on us") + "."; } catch (e) {}
+  const code = new URLSearchParams(location.search).get("c") || localStorage.getItem(KEY);
+  if (code) { try { show(await api("card", { code })); } catch (e) { if (e.status === 404) localStorage.removeItem(KEY); } }
+}
+
+$("f").addEventListener("submit", async (ev) => {
+  ev.preventDefault(); $("err").textContent = "";
+  const b = $("go"); b.disabled = true; b.textContent = "Creating your card…";
+  try {
+    const card = await api("join", { name: $("name").value, phone: $("phone").value, email: $("email").value, offers: $("offers").checked });
+    show(card);
+  } catch (e) { $("err").textContent = e.message; }
+  b.disabled = false; b.textContent = "Get my card";
+});
+load();
+</script>
+</body></html>

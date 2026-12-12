@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06180D"><meta name="robots" content="noindex">
+<title>Konso staff: stamp a card</title>
+<link rel="stylesheet" href="loyalty.css">
+</head><body>
+<main>
+  <section id="lock">
+    <div class="brand"><img src="konso-green.svg" alt="Konso"></div>
+    <div class="eyebrow">Staff only</div>
+    <h1>Stamp a card</h1>
+    <form id="pinForm"><label for="pin">Staff PIN</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+      <button class="btn" type="submit">Open</button><p class="err" id="pinErr"></p></form>
+  </section>
+
+  <section id="app" class="hide">
+    <div class="bar"><span class="eyebrow">Scan a card</span><span><a href="reports.html">Reports</a> &nbsp; <button id="out">Lock</button></span></div>
+    <div class="cam"><video id="video" playsinline muted></video></div>
+    <canvas id="cv" class="hide"></canvas>
+    <p class="note" id="camNote">Point the camera at the customer's QR code.</p>
+    <details style="margin-top:10px"><summary class="note" style="cursor:pointer">Camera not working? Type the card code</summary>
+      <form id="manual"><input id="code" type="text" maxlength="18" placeholder="18-character code" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button class="btn ghost" type="submit">Look up</button></form></details>
+
+    <div class="who hide" id="who">
+      <div class="eyebrow" id="whoLast"></div>
+      <h2 id="whoName"></h2>
+      <div class="dots" id="dots"></div>
+      <div class="note" id="whoLine"></div>
+      <div class="status hide" id="st"></div>
+      <div class="row"><button class="btn gold" id="stamp">+1 Stamp</button><button class="btn" id="redeem">Give free dessert</button></div>
+      <div class="row"><button class="btn ghost" id="undo">Undo last stamp</button><button class="btn ghost" id="next">Next card</button></div>
+    </div>
+  </section>
+</main>
+<script src="vendor/jsQR.js"></script>
+<script src="loyalty.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let pin = sessionStorage.getItem("konso-pin") || "";
+let cur = null;          // code of the card on screen (null = ready to scan)
+let scanning = false, stream = null;
+
+const say = (kind, text) => { const s = $("st"); s.className = "status " + kind; s.textContent = text; };
+const clearSay = () => $("st").classList.add("hide");
+
+function lock(msg) {
+  sessionStorage.removeItem("konso-pin"); pin = ""; stop(); cur = null;
+  $("app").classList.add("hide"); $("lock").classList.remove("hide"); $("pin").value = ""; $("pinErr").textContent = msg || "";
+}
+$("out").onclick = () => lock();
+$("pinForm").addEventListener("submit", async (e) => {
+  e.preventDefault(); const p = $("pin").value.trim();
+  try { await api("check", {}, p); pin = p; sessionStorage.setItem("konso-pin", p); openApp(); }
+  catch (er) { $("pinErr").textContent = er.message; }
+});
+
+function openApp() { $("lock").classList.add("hide"); $("app").classList.remove("hide"); resetCard(); startCam(); }
+
+async function startCam() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+    const v = $("video"); v.srcObject = stream; await v.play(); scanning = true; requestAnimationFrame(tick);
+  } catch (e) { $("camNote").textContent = "Camera is off. Allow camera access, or type the card code below."; }
+}
+function stop() { scanning = false; if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; }
+
+const cv = $("cv"), ctx = cv.getContext("2d", { willReadFrequently: true });
+function tick() {
+  if (!scanning) return;
+  const v = $("video");
+  if (v.readyState >= 2 && !cur && v.videoWidth) {
+    const w = 480, h = Math.round(480 * v.videoHeight / v.videoWidth);
+    cv.width = w; cv.height = h; ctx.drawImage(v, 0, 0, w, h);
+    const r = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: "dontInvert" });
+    if (r && /^[a-f0-9]{18}$/.test(r.data)) { if (navigator.vibrate) navigator.vibrate(60); lookup(r.data); }
+  }
+  requestAnimationFrame(tick);
+}
+
+function dots(n, need) {
+  const d = $("dots"); d.textContent = "";
+  for (let i = 0; i < need; i++) { const x = document.createElement("i"); if (i < n) { x.className = "on"; x.textContent = "✓"; } d.append(x); }
+}
+
+function paint(r) {
+  $("who").classList.remove("hide");
+  $("whoName").textContent = r.customer.name;
+  $("whoLast").textContent = r.lastStamp ? "Last stamp " + fmtDate(r.lastStamp) : "No stamps yet";
+  dots(r.stamps, r.needed);
+  $("whoLine").textContent = r.stamps + " of " + r.needed + " stamps · " + r.rewardsClaimed + (r.rewardsClaimed === 1 ? " reward" : " rewards") + " claimed";
+  $("stamp").classList.toggle("hide", r.rewardDue);
+  $("redeem").classList.toggle("hide", !r.rewardDue);
+  $("undo").classList.toggle("hide", !r.lastStamp);
+}
+
+async function call(action, extra = {}) {
+  try { return await api(action, { code: cur, ...extra }, pin); }
+  catch (e) { if (e.status === 401 || e.status === 429) lock(e.message); throw e; }
+}
+
+async function lookup(code) {
+  cur = code; clearSay();
+  try {
+    const r = await call("lookup"); paint(r);
+    if (r.rewardDue) say("ok", "Free dessert is ready for " + r.customer.name + ".");
+  } catch (e) {
+    if (e.status === 404) {
+      $("who").classList.remove("hide"); $("whoName").textContent = "Card not recognised"; $("whoLast").textContent = "";
+      $("dots").textContent = ""; $("whoLine").textContent = "Ask the guest to open their card page again.";
+      ["stamp", "redeem", "undo"].forEach((id) => $(id).classList.add("hide"));
+    } else { resetCard(); say("bad", e.message); $("who").classList.remove("hide"); }
+  }
+}
+
+$("stamp").onclick = async () => {
+  clearSay(); $("stamp").disabled = true;
+  try {
+    const r = await call("stamp"); paint(r);
+    say("ok", "Stamp added for " + r.customer.name + ". " + (r.rewardDue ? "That's " + r.needed + "! Free dessert earned." : r.stamps + " of " + r.needed + "."));
+  } catch (e) {
+    if (e.data && e.data.code === "recent") {
+      if (confirm(e.data.customer.name + " was already stamped " + fmtDate(e.data.lastStamp) + ". Add another stamp anyway?")) {
+        try { const r = await call("stamp", { force: true }); paint(r); say("ok", "Extra stamp added. " + r.stamps + " of " + r.needed + "."); } catch (e2) { say("bad", e2.message); }
+      } else say("warn", "Not stamped: they already have a stamp from this visit.");
+    } else if (e.data && e.data.code === "reward_due") { paint(e.data); say("warn", e.message); }
+    else if (e.status !== 401 && e.status !== 429) say("bad", e.message);
+  }
+  $("stamp").disabled = false;
+};
+$("redeem").onclick = async () => {
+  clearSay();
+  try { const r = await call("redeem"); paint(r); say("ok", "Free dessert given. Card starts again at 0."); } catch (e) { say("bad", e.message); }
+};
+$("undo").onclick = async () => {
+  clearSay(); if (!confirm("Remove the last stamp?")) return;
+  try { const r = await call("undo"); paint(r); say("warn", "Last stamp removed."); } catch (e) { say("bad", e.message); }
+};
+function resetCard() { cur = null; $("who").classList.add("hide"); clearSay(); }
+$("next").onclick = resetCard;
+$("manual").addEventListener("submit", (e) => { e.preventDefault(); const c = $("code").value.trim().toLowerCase(); if (c) lookup(c); $("code").value = ""; });
+
+if (pin) api("check", {}, pin).then(openApp).catch(() => sessionStorage.removeItem("konso-pin"));
+</script>
+</body></html>

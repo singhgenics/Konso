@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Konso counter card</title>
+<style>
+@font-face{font-family:Prata;src:url(../assets/fonts/Prata-Regular.woff2) format("woff2")}
+@font-face{font-family:Montserrat;src:url(../assets/fonts/Montserrat.woff2) format("woff2");font-weight:100 900}
+@page{size:A5 portrait;margin:0}
+*{box-sizing:border-box;margin:0}
+body{background:#ddd;font-family:Montserrat,sans-serif}
+.sheet{width:148mm;height:210mm;margin:12px auto;background:#06180D;color:#F2E8D2;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16mm 14mm;text-align:center;position:relative;border:2.2mm solid #06180D;outline:.6mm solid #D89D3C;outline-offset:-5mm}
+.sheet img{height:34mm}
+h1{font:400 11mm/1.1 Prata,serif;color:#F0BE62}
+p{font-size:4.2mm;line-height:1.5;color:#C9BFA4}
+.qr{background:#fff;padding:5mm;border-radius:4mm;width:70mm}
+.qr svg{display:block;width:100%;height:auto}
+.small{font-size:3.4mm;letter-spacing:.14em;text-transform:uppercase;color:#D89D3C}
+@media print{body{background:none}.sheet{margin:0}}
+</style></head><body>
+<div class="sheet">
+  <img src="../assets/brand/konso-wordmark-gold-tight.svg" alt="Konso">
+  <div><h1>Stamp your visits.<br>Dessert on us.</h1><p style="margin-top:4mm">Scan to get your Konso card.<br>5 stamps = 1 free dessert.</p></div>
+  <div class="qr" id="qr"></div>
+  <div class="small">Scan with your phone camera</div>
+</div>
+<script src="vendor/qrcode.js"></script>
+<script>
+const q = qrcode(0, "M"); q.addData("https://singhgenics.github.io/Konso/loyalty/"); q.make();
+document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+</script></body></html>

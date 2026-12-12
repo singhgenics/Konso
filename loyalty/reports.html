@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06180D"><meta name="robots" content="noindex">
+<title>Konso loyalty: reports</title>
+<link rel="stylesheet" href="loyalty.css">
+</head><body class="wide">
+<main>
+  <section id="lock" style="max-width:480px;margin:0 auto">
+    <div class="brand"><img src="konso-green.svg" alt="Konso"></div>
+    <div class="eyebrow">Staff only</div>
+    <h1>Loyalty reports</h1>
+    <form id="pinForm"><label for="pin">Staff PIN</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+      <button class="btn" type="submit">Open</button><p class="err" id="pinErr"></p></form>
+  </section>
+
+  <section id="app" class="hide">
+    <div class="bar"><span class="eyebrow">Loyalty · 30 days</span><span><a href="scan.html">Stamp a card</a> &nbsp; <a href="counter.html">Counter card</a> &nbsp; <button id="out">Lock</button></span></div>
+    <div class="stats">
+      <div class="stat"><b id="sC">–</b><span>Card holders</span></div>
+      <div class="stat"><b id="sN">–</b><span>New this month</span></div>
+      <div class="stat"><b id="sS">–</b><span>Stamps given</span></div>
+      <div class="stat"><b id="sR">–</b><span>Desserts claimed</span></div>
+    </div>
+    <div class="chart"><h3>Visits per week</h3><div class="bars" id="bars"></div><div class="axis"><span>12 weeks ago</span><span>This week</span></div></div>
+    <div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat"><b id="sL">–</b><span>Guests not seen in 30+ days</span></div><div class="stat"><b id="sRepeat">–</b><span>Stamps per card holder</span></div></div>
+
+    <div class="panel"><h3>Send an offer</h3>
+      <p class="note" style="margin:0 0 8px">Appears on the card in the customer's Wallet. Only guests who said yes to offers will get it.</p>
+      <textarea id="msg" rows="2" maxlength="200" placeholder="Happy hour 12 to 6. Free mocktail with any main."></textarea>
+      <button class="btn small" id="send" style="margin-top:10px">Save offer</button>
+      <p class="note" id="sendNote"></p>
+    </div>
+    <div class="panel"><h3>Latest guests</h3><ul class="list" id="recent"></ul></div>
+    <div class="panel"><h3>Offers sent</h3><ul class="list" id="msgs"></ul></div>
+  </section>
+</main>
+<script src="loyalty.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let pin = sessionStorage.getItem("konso-pin") || "";
+function lock(m){ sessionStorage.removeItem("konso-pin"); pin=""; $("app").classList.add("hide"); $("lock").classList.remove("hide"); $("pinErr").textContent=m||""; }
+$("out").onclick = () => lock();
+$("pinForm").addEventListener("submit", async (e) => {
+  e.preventDefault(); const p = $("pin").value.trim();
+  try { await api("check", {}, p); pin = p; sessionStorage.setItem("konso-pin", p); show(); } catch (er) { $("pinErr").textContent = er.message; }
+});
+function li(ul, a, b){ const l=document.createElement("li"), x=document.createElement("div"), y=document.createElement("span"); x.textContent=a; y.textContent=b; l.append(x,y); ul.append(l); }
+async function show() {
+  $("lock").classList.add("hide"); $("app").classList.remove("hide");
+  let r; try { r = await api("report", {}, pin); } catch (e) { if (e.status===401||e.status===429) return lock(e.message); alert(e.message); return; }
+  $("sC").textContent = r.customers; $("sN").textContent = r.newCustomers30; $("sS").textContent = r.stamps30; $("sR").textContent = r.rewards30; $("sL").textContent = r.lapsed;
+  const tot = r.visitsPerWeek.reduce((a,b)=>a+b,0); $("sRepeat").textContent = r.customers ? (tot / r.customers).toFixed(1) : "0";
+  const max = Math.max(1, ...r.visitsPerWeek); const bars = $("bars"); bars.textContent = "";
+  r.visitsPerWeek.forEach((n) => { const d=document.createElement("div"); d.style.height=Math.max(3, n/max*100)+"%"; const e=document.createElement("em"); e.textContent=n||""; d.append(e); bars.append(d); });
+  const rc=$("recent"); rc.textContent=""; r.recentCustomers.forEach(c=>li(rc,c.name,fmtDate(c.created_at))); if(!r.recentCustomers.length) li(rc,"No guests yet","");
+  const ms=$("msgs"); ms.textContent=""; r.messages.forEach(m=>li(ms,m.body,fmtDate(m.created_at)+" · "+m.recipients)); if(!r.messages.length) li(ms,"No offers yet","");
+ 
+}
+$("send").onclick = async () => {
+  const t = $("msg").value.trim(); if (t.length < 3) return;
+  try { const r = await api("message", { body: t }, pin); $("sendNote").textContent = "Saved for " + r.recipients + (r.recipients === 1 ? " guest" : " guests") + ". Delivery to Wallet lock screens switches on once the Google Wallet key is added."; $("msg").value=""; show(); }
+  catch (e) { $("sendNote").textContent = e.message; }
+};
+if (pin) api("check", {}, pin).then(show).catch(() => sessionStorage.removeItem("konso-pin"));
+</script>
+</body></html>
